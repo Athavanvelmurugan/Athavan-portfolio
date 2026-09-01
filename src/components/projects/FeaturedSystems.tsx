@@ -24,8 +24,6 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
 
   return (
     <section id="projects" className="py-24 bg-slate-50/60 border-t border-slate-200/80 scroll-mt-12 relative">
-      <div id="systems" className="absolute -top-24" />
-      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

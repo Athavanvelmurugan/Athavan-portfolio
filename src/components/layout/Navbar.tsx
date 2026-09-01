@@ -13,28 +13,51 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
+    const sections = ['hero', 'projects', 'systems', 'experience', 'about', 'contact'];
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      // Section spy
-      const sections = ['hero', 'projects', 'systems', 'experience', 'about', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+      // Edge case: if user scrolled to bottom of page
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+        setActiveSection('contact');
+        return;
+      }
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
+      const headerOffset = 140; // Target offset from top of viewport
+      let currentActive = 'hero';
+
+      for (const sectionId of sections) {
+        const element = document.getElementById(sectionId);
         if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section === 'systems' ? 'projects' : section);
-            break;
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= headerOffset) {
+            currentActive = sectionId;
           }
         }
       }
+
+      setActiveSection(currentActive);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && sections.includes(hash)) {
+        setActiveSection(hash);
+      }
+    };
+
+    // Initialize from URL hash if present
+    handleHashChange();
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
   const navLinks = [
@@ -85,6 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <a
                   key={link.id}
                   href={link.href}
+                  onClick={() => setActiveSection(link.id)}
                   className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-white text-blue-600 shadow-xs border border-slate-200/50 font-semibold'
@@ -145,7 +169,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    setActiveSection(link.id);
+                    setMobileMenuOpen(false);
+                  }}
                   className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     activeSection === link.id
                       ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200/60'

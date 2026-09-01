@@ -25,3 +25,5 @@ dist-ssr
 resume_doc/
 *.docx
 
+
+.vercel
