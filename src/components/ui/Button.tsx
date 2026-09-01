@@ -1,0 +1,59 @@
+import React from 'react';
+import { motion, type HTMLMotionProps } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { twMerge } from 'tailwind-merge';
+
+interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  children: React.ReactNode;
+  iconRight?: boolean;
+  iconLeft?: React.ReactNode;
+}
+
+export const Button: React.FC<ButtonProps> = ({
+  variant = 'primary',
+  size = 'md',
+  children,
+  iconRight = false,
+  iconLeft,
+  className = '',
+  ...props
+}) => {
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+
+  const variants = {
+    primary: 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md border border-blue-500/20',
+    secondary: 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm hover:shadow-md border border-slate-800',
+    outline: 'bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 hover:border-slate-300 shadow-xs hover:shadow-sm',
+    ghost: 'bg-transparent hover:bg-slate-100 text-slate-700 hover:text-slate-900',
+  };
+
+  const sizes = {
+    sm: 'text-xs px-3 py-1.5 gap-1.5',
+    md: 'text-sm px-4 py-2.5 gap-2',
+    lg: 'text-base px-6 py-3.5 gap-2.5',
+  };
+
+  return (
+    <motion.button
+      whileHover={{ y: -1.5 }}
+      whileTap={{ scale: 0.98 }}
+      className={twMerge(baseStyles, variants[variant], sizes[size], className)}
+      {...props}
+    >
+      {iconLeft && <span className="inline-flex shrink-0">{iconLeft}</span>}
+      <span>{children}</span>
+      {iconRight && (
+        <motion.span
+          initial={{ x: 0 }}
+          whileHover={{ x: 3 }}
+          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          className="inline-flex shrink-0 ml-0.5"
+        >
+          <ArrowRight className="w-4 h-4" />
+        </motion.span>
+      )}
+    </motion.button>
+  );
+};

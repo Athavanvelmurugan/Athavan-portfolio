@@ -1,0 +1,85 @@
+import type { ExperienceItem } from '../types';
+
+export const CAREER_EVOLUTION = [
+  { step: '01', title: 'JAVA BACKEND', focus: 'Core Java, OOP, Data Structures, Collections, Multithreading' },
+  { step: '02', title: 'SPRING BOOT', focus: 'REST APIs, Microservices, Spring Security, Hibernate ORM, PostgreSQL' },
+  { step: '03', title: 'PYTHON + FASTAPI', focus: 'Async Python, High-concurrency Services, Pydantic, SQLAlchemy, WebSockets' },
+  { step: '04', title: 'LLM APPLICATIONS', focus: 'OpenAI GPT-4, Azure OpenAI, Claude 3.5 Sonnet, Prompt Engineering' },
+  { step: '05', title: 'RAG SYSTEMS', focus: 'Vector Embeddings, Semantic Caching, Hybrid OCR, Clinical Assistant' },
+  { step: '06', title: 'AUTONOMOUS AI', focus: 'GraphRAG, MCP Agents, AST Code Property Graphs, Self-Healing Automation' },
+];
+
+export const WORK_EXPERIENCE: ExperienceItem[] = [
+  {
+    id: 'ai-software-engineer',
+    title: 'AI Software Engineer',
+    company: 'Annular Technologies',
+    location: 'Chennai, Tamil Nadu',
+    period: 'Jan 2026 – Present',
+    isCurrent: true,
+    focus: [
+      'Full-Stack AI Engineering',
+      'FastAPI & React Development',
+      'RAG & Vector Search Pipelines',
+      'LLM Integrations (Azure OpenAI / AWS Bedrock)',
+    ],
+    projects: [
+      'Autonomous AI Test Automation & Self-Healing QA Platform',
+      'Remembers Health Intelligence SaaS Platform',
+      'OnCampus Multi-Tenant Education ERP',
+    ],
+    detailedBullets: [
+      'Design, build, and deploy production-grade full-stack applications end-to-end — backend services, React front-ends, and LLM-powered features — across multiple live enterprise products.',
+      'Architected an autonomous test automation platform utilizing FastAPI, AWS Bedrock, GraphRAG, and Playwright for self-healing BDD script generation and automated code repair.',
+      'Engineered a hybrid OCR clinical extraction pipeline (Azure AI Document Intelligence + PaddleOCR + PyMuPDF) and RAG clinical assistant with persistent caching for healthcare SaaS.',
+      'Built a flexible multi-tenant Education ERP backend using FastAPI, PostgreSQL, and SQLAlchemy supporting dynamic hierarchical data models (Institute → Division → Grade → Section).',
+      'Implemented cascading configuration inheritance, overrides, and metadata-driven entity architectures to prepare enterprise platforms for autonomous AI agent integration.',
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'React',
+      'PostgreSQL',
+      'Azure OpenAI',
+      'AWS Bedrock',
+      'GraphRAG',
+      'MCP',
+      'Playwright',
+      'Redis',
+      'Celery',
+      'Docker',
+    ],
+  },
+  {
+    id: 'java-backend-intern',
+    title: 'Java Backend Developer Intern',
+    company: 'Annular Technologies',
+    location: 'Chennai, Tamil Nadu',
+    period: 'Nov 2025 – Dec 2025',
+    isCurrent: false,
+    focus: [
+      'Enterprise Spring Boot Backend Development',
+      'Authentication & RBAC Security',
+      'Payment Gateway & Async Email Integration',
+      'Database Modeling & Docker Deployment',
+    ],
+    projects: ['Enterprise Core Backend Services'],
+    detailedBullets: [
+      'Developed and maintained a real-time enterprise backend using Spring Boot, Spring MVC, and PostgreSQL.',
+      'Implemented secure authentication and authorization with Spring Security, JWT, and Role-Based Access Control (RBAC) for production-level access management.',
+      'Integrated Stripe payment gateway and Spring Email for automated transaction workflows and receipt delivery.',
+      'Managed database ORM layer using Spring Data JPA and Hibernate; containerized applications with Docker for standardized staging environments.',
+    ],
+    technologies: [
+      'Java 8',
+      'Spring Boot',
+      'Spring Security',
+      'JWT',
+      'Hibernate ORM',
+      'PostgreSQL',
+      'Stripe API',
+      'Docker',
+      'Maven',
+    ],
+  },
+];
