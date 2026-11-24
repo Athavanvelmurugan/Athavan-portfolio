@@ -69,7 +69,7 @@ export const Modal: React.FC<ModalProps> = ({
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ type: 'spring', duration: 0.35, bounce: 0.05 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col bg-white border border-slate-200/90 rounded-2xl shadow-2xl z-10 overflow-hidden my-auto`}
           >
             {/* Header */}

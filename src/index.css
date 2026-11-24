@@ -11,10 +11,12 @@
     --color-text-primary: #0f172a;
     --color-text-secondary: #64748b;
     --color-border: #e2e8f0;
+    --ease-scrolltide: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     color: var(--color-text-primary);
     background-color: var(--bg-primary);
@@ -26,6 +28,23 @@
     background-color: #dbeafe;
     color: #1e40af;
   }
+}
+
+/* Scrolltide Smooth Transitions */
+.ease-scrolltide {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transition-smooth {
+  transition-property: all;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transition-transform-smooth {
+  transition-property: transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Custom Scrollbar */

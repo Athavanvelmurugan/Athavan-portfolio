@@ -57,7 +57,7 @@ export const ModernCareerEvolution: React.FC = () => {
             return (
               <div
                 key={role.id}
-                className={`bg-white border rounded-3xl transition-all duration-300 overflow-hidden ${
+                className={`bg-white border rounded-3xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
                   isExpanded
                     ? 'border-blue-300 shadow-xl shadow-blue-500/5'
                     : 'border-slate-200 hover:border-slate-300 shadow-xs'
@@ -112,7 +112,7 @@ export const ModernCareerEvolution: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                       className="border-t border-slate-100 px-6 sm:px-8 pb-8 pt-6 bg-slate-50/50 space-y-6"
                     >
                       {/* Focus Areas */}

@@ -66,8 +66,9 @@ export const AboutSystemsThinking: React.FC = () => {
             {ENGINEERING_METRICS.map((metric) => (
               <motion.div
                 key={metric.label}
-                whileHover={{ y: -3 }}
-                className="p-6 bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="p-6 bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between"
               >
                 <div>
                   <span className="text-4xl font-black text-blue-600 tracking-tight font-mono">
