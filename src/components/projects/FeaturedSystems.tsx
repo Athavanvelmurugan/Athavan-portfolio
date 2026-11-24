@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FEATURED_PROJECTS } from '../../data/projects';
 import { ProjectCard } from './ProjectCard';
 import type { Project } from '../../types';
-import { MoveHorizontal } from 'lucide-react';
 
 interface FeaturedSystemsProps {
   onSelectProject: (project: Project) => void;
@@ -62,19 +61,8 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
           ))}
         </div>
 
-        {/* Mobile Swipe Cue */}
-        <div className="flex lg:hidden items-center justify-between text-xs text-slate-500 mb-3 px-1">
-          <span className="flex items-center gap-1.5 font-medium">
-            <MoveHorizontal className="w-3.5 h-3.5 text-blue-600" />
-            Swipe horizontally to browse systems
-          </span>
-          <span className="font-mono text-[11px] text-blue-600 font-semibold">
-            {filteredProjects.length} systems
-          </span>
-        </div>
-
-        {/* Project Cards: Mobile/Tablet Horizontal Snap Carousel | Desktop 3-Column Grid */}
-        <div className="flex lg:grid lg:grid-cols-3 gap-5 lg:gap-8 overflow-x-auto lg:overflow-visible pb-4 pt-1 snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* Project Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
@@ -84,7 +72,6 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                className="min-w-[86vw] sm:min-w-[360px] lg:min-w-0 snap-center flex flex-col shrink-0 lg:shrink"
               >
                 <ProjectCard project={project} onSelect={onSelectProject} />
               </motion.div>
