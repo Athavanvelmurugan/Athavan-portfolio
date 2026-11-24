@@ -41,11 +41,11 @@ export const TechnologyEcosystem: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-slate-50/60 border-t border-slate-200/80">
+    <section className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start max-w-3xl mb-12">
+        <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10 lg:mb-12">
           <span className="text-xs font-bold tracking-wider text-blue-600 uppercase mb-2 block">
             Technical Capabilities
           </span>
@@ -57,13 +57,13 @@ export const TechnologyEcosystem: React.FC = () => {
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap gap-2 mb-10">
+        {/* Category Filter Tabs with Horizontal Mobile Scrolling */}
+        <div className="flex gap-2 overflow-x-auto pb-2 mb-6 sm:mb-8 lg:mb-10 no-scrollbar sm:flex-wrap">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold tracking-wide shrink-0 transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-blue-600 text-white shadow-sm border border-blue-500 font-bold'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
@@ -74,8 +74,8 @@ export const TechnologyEcosystem: React.FC = () => {
           ))}
         </div>
 
-        {/* Interactive Technology Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Interactive Technology Cards Grid: 2 columns on mobile, 4 on desktop */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <AnimatePresence mode="popLayout">
             {filteredTechs.map((tech) => (
               <motion.div
@@ -87,30 +87,30 @@ export const TechnologyEcosystem: React.FC = () => {
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => setActiveTech(tech)}
-                className="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-5 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between"
+                className="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-3.5 sm:p-5 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="p-2 bg-blue-50 rounded-xl group-hover:bg-blue-100/80 transition-colors">
+                  <div className="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-3">
+                    <div className="p-1.5 sm:p-2 bg-blue-50 rounded-xl group-hover:bg-blue-100/80 transition-colors">
                       {getIcon(tech.iconName)}
                     </div>
-                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    <span className="text-[9px] sm:text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 truncate max-w-[100px]">
                       {tech.category}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
                     {tech.name}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-tight">
                     {tech.usedFor}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="font-mono text-[11px] text-blue-600 font-medium">
+                <div className="mt-3 sm:mt-4 pt-2 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs">
+                  <span className="font-mono text-[10px] sm:text-[11px] text-blue-600 font-medium truncate">
                     {tech.experienceLevel}
                   </span>
-                  <span className="text-slate-400 group-hover:text-blue-600 transition-colors">
+                  <span className="text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

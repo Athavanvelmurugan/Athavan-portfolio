@@ -34,7 +34,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <section id="hero" className="relative min-h-[90vh] flex items-center pt-28 pb-16 overflow-hidden bg-white">
+    <section id="hero" className="relative min-h-0 lg:min-h-[90vh] flex items-center pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-14 lg:pb-16 overflow-hidden bg-white">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-blue-100/40 to-slate-100/40 rounded-full blur-3xl -z-10 pointer-events-none" />
 
@@ -125,8 +125,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
             </motion.div>
           </motion.div>
 
-          {/* Right Column - Architecture Visualization */}
-          <div className="lg:col-span-5 w-full flex justify-center">
+          {/* Right Column - Architecture Visualization (Visible on desktop/laptop, hidden on mobile to prioritize instant project visibility) */}
+          <div className="hidden lg:flex lg:col-span-5 w-full justify-center">
             <HeroArchitecture />
           </div>
 

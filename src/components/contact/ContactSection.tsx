@@ -28,20 +28,20 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-28 bg-white border-t border-slate-200/80">
+    <section id="contact" className="py-14 sm:py-20 lg:py-28 bg-white border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-14 lg:p-16 border border-slate-800 shadow-2xl relative overflow-hidden bg-tech-dots">
+        <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-12 lg:p-16 border border-slate-800 shadow-2xl relative overflow-hidden bg-tech-dots">
           
           {/* Background Ambient Glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="max-w-3xl relative z-10 space-y-6">
+          <div className="max-w-3xl relative z-10 space-y-5 sm:space-y-6">
             <span className="text-xs font-mono font-bold tracking-wider text-blue-400 uppercase bg-slate-800 px-3.5 py-1.5 rounded-full border border-slate-700">
               Get In Touch
             </span>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
               LET'S BUILD SOMETHING<br />
               <span className="text-blue-500">INTELLIGENT.</span>
             </h2>

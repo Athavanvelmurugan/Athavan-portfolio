@@ -7,7 +7,7 @@ export const HowIBuildSystems: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section id="systems" className="py-24 bg-white border-t border-slate-200/80 overflow-hidden scroll-mt-12">
+    <section id="systems" className="py-12 sm:py-16 lg:py-24 bg-white border-t border-slate-200/80 overflow-hidden scroll-mt-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           
@@ -79,7 +79,7 @@ export const HowIBuildSystems: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
                     onViewportEnter={() => setActiveStep(idx)}
-                    className={`p-8 rounded-3xl border transition-all duration-300 ${
+                    className={`p-5 sm:p-8 rounded-2xl sm:rounded-3xl border transition-all duration-300 ${
                       isActive
                         ? 'bg-slate-50 border-blue-300 shadow-xl shadow-blue-500/5'
                         : 'bg-white border-slate-200 hover:border-slate-300 shadow-xs'

@@ -11,6 +11,7 @@ import { ModernCareerEvolution } from './components/experience/ModernCareerEvolu
 import { AboutSystemsThinking } from './components/about/AboutSystemsThinking';
 import { ContactSection } from './components/contact/ContactSection';
 import { Footer } from './components/layout/Footer';
+import { MobileQuickDock } from './components/layout/MobileQuickDock';
 import { ResumeModal } from './components/resume/ResumeModal';
 
 export function App() {
@@ -36,6 +37,9 @@ export function App() {
 
       {/* Footer */}
       <Footer onOpenResume={() => setIsResumeOpen(true)} />
+
+      {/* Mobile Sticky Quick-Action Dock */}
+      <MobileQuickDock onOpenResume={() => setIsResumeOpen(true)} />
 
       {/* Interactive Modals */}
       <ResumeModal

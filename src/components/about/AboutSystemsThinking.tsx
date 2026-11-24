@@ -14,13 +14,13 @@ export const AboutSystemsThinking: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-24 bg-slate-50/60 border-t border-slate-200/80">
+    <section id="about" className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           
           {/* Left Side Column */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
             <span className="text-xs font-bold tracking-wider text-blue-600 uppercase">
               Engineering Philosophy
             </span>
@@ -32,7 +32,7 @@ export const AboutSystemsThinking: React.FC = () => {
               Software engineering at scale requires more than stitching together APIs. I focus on understanding how systems operate end-to-end — from database schema design and data isolation to async microservices, vector search indexing, and resilient AI agent orchestration.
             </p>
 
-            <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-xs space-y-3">
+            <div className="p-4 sm:p-6 bg-white border border-slate-200 rounded-2xl shadow-xs space-y-3">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <Brain className="w-4 h-4 text-blue-600" /> Core Engineering Mindset
               </h3>

@@ -12,11 +12,11 @@ export const ModernCareerEvolution: React.FC = () => {
   };
 
   return (
-    <section id="experience" className="py-24 bg-white border-t border-slate-200/80">
+    <section id="experience" className="py-12 sm:py-16 lg:py-24 bg-white border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start max-w-3xl mb-16">
+        <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-12 lg:mb-16">
           <span className="text-xs font-bold tracking-wider text-blue-600 uppercase mb-2">
             Career Evolution
           </span>
@@ -29,12 +29,12 @@ export const ModernCareerEvolution: React.FC = () => {
         </div>
 
         {/* Visual Story Evolution Marquee / Stepper */}
-        <div className="mb-16 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
-          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-6">
+        <div className="mb-8 sm:mb-12 lg:mb-16 bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8">
+          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 sm:mb-6">
             Technical Focus Progression
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
             {CAREER_EVOLUTION.map((item, idx) => (
               <div key={item.step} className="p-4 bg-white border border-slate-200/90 rounded-2xl relative shadow-2xs hover:border-blue-300 transition-colors">
                 <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-400">
@@ -66,7 +66,7 @@ export const ModernCareerEvolution: React.FC = () => {
                 {/* Role Accordion Header */}
                 <div
                   onClick={() => toggleExpand(role.id)}
-                  className="p-6 sm:p-8 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 select-none"
+                  className="p-4 sm:p-6 lg:p-8 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 select-none"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 font-bold">
