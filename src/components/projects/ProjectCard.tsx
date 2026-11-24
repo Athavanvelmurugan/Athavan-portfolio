@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import type { Project } from '../../types';
 import { Badge } from '../ui/Badge';
-import { ArrowRight, Activity, Sparkles } from 'lucide-react';
+import { ArrowRight, Activity } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
@@ -67,24 +67,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           opacity: isHovered ? 1 : 0,
         }}
       />
-
-      {/* Mídé-style Floating Cursor Hover Pill Follower */}
-      {isHovered && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.85 }}
-          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-          className="pointer-events-none absolute z-30 hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 text-white text-[11px] font-semibold tracking-wide backdrop-blur-md shadow-xl border border-white/20 whitespace-nowrap"
-          style={{
-            left: Math.min(Math.max(mousePos.x - 70, 16), 260),
-            top: Math.max(mousePos.y - 42, 12),
-          }}
-        >
-          <Sparkles className="w-3 h-3 text-blue-400" />
-          <span>Case Study & Architecture</span>
-        </motion.div>
-      )}
 
       <div className="relative z-10">
         {/* Header Category & Badge */}
