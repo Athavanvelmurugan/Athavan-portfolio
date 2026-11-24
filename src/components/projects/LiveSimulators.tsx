@@ -1,5 +1,93 @@
 import React, { useState } from 'react';
-import { AlertTriangle, CheckCircle2, RefreshCw, Sparkles, Terminal, Layers, Video, BookOpen, Clock, Play } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { AlertTriangle, CheckCircle2, RefreshCw, Sparkles, Terminal, Layers, Video, BookOpen, Clock, Play, Brain, ChevronDown, ChevronUp, Zap } from 'lucide-react';
+
+// Amicro AI Reasoning Trace Component
+export interface ReasoningStep {
+  title: string;
+  detail: string;
+  durationMs: number;
+  status: 'done' | 'active' | 'pending';
+}
+
+export const AiReasoningTrace: React.FC<{
+  steps: ReasoningStep[];
+  totalTime: string;
+  defaultOpen?: boolean;
+}> = ({ steps, totalTime, defaultOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <div className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden font-sans my-2.5">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between p-2.5 sm:px-3 text-left hover:bg-slate-800/50 transition-colors cursor-pointer"
+      >
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+            <Brain className="w-3.5 h-3.5 animate-pulse" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-slate-200">
+                AI Chain-of-Thought Reasoning Trace
+              </span>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-purple-900/50 text-purple-300 border border-purple-700/40">
+                {totalTime}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <span className="text-[11px] font-mono hidden sm:inline">
+            {isOpen ? 'Collapse' : `${steps.length} steps`}
+          </span>
+          {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </div>
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+            className="overflow-hidden border-t border-slate-800/80 bg-slate-950/70 p-3"
+          >
+            <div className="space-y-2 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-slate-800">
+              {steps.map((s, idx) => (
+                <div key={idx} className="relative flex items-start gap-2.5 pl-0.5 text-xs">
+                  <div className="w-5 h-5 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0 z-10">
+                    {s.status === 'done' ? (
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    ) : (
+                      <Zap className="w-3 h-3 text-blue-400" />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-semibold text-slate-200 text-[11px]">
+                        {s.title}
+                      </span>
+                      <span className="font-mono text-[10px] text-slate-500 shrink-0">
+                        +{s.durationMs}ms
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 font-sans leading-tight mt-0.5">
+                      {s.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 // Simulator 1: Self-Healing Test Simulator
 export const TestAutomationSimulator: React.FC = () => {
@@ -100,6 +188,18 @@ export const TestAutomationSimulator: React.FC = () => {
         </div>
         <p className="text-[11px] text-slate-400 pl-6 leading-relaxed font-sans">{currentStep.text}</p>
       </div>
+
+      {/* Amicro AI Reasoning Trace for Self-Healing Loop */}
+      <AiReasoningTrace
+        defaultOpen={step >= 4}
+        totalTime="425ms"
+        steps={[
+          { title: 'DOM Mutation Delta Detection', detail: 'Playwright reported element #submit-order missing from active DOM tree', durationMs: 40, status: 'done' },
+          { title: 'AST Tree-sitter Code Analysis', detail: 'Parsed page object model (POM) and located obsolete selector reference', durationMs: 110, status: 'done' },
+          { title: 'GraphRAG Failure Topology Lookup', detail: 'Traversed past selector patches and semantic button hierarchies', durationMs: 95, status: 'done' },
+          { title: 'AWS Bedrock Fix Synthesis', detail: 'Claude 3.5 synthesized resilient accessible locator getByRole("button", { name: "Submit Order" })', durationMs: 180, status: 'done' },
+        ]}
+      />
     </div>
   );
 };
@@ -288,6 +388,19 @@ export const VideoAtlasSimulator: React.FC = () => {
               </span>
               <span className="text-slate-500 text-[10px]">(Jump directly to playback)</span>
             </div>
+
+            {/* Amicro AI Reasoning Trace Accordion */}
+            <AiReasoningTrace
+              defaultOpen={true}
+              totalTime="352ms"
+              steps={[
+                { title: 'Whisper ASR Audio Transcription', detail: 'Transcribed 48kHz audio into timestamped segments with 99.2% confidence', durationMs: 120, status: 'done' },
+                { title: 'Semantic Boundary Chunking', detail: 'Rolling 512-token windows with 64-token overlap preserved topic cohesion', durationMs: 85, status: 'done' },
+                { title: '1536d Vector Generation', detail: 'text-embedding-3-small generated normalized chunk embeddings', durationMs: 64, status: 'done' },
+                { title: 'pgvector HNSW ANN Search', detail: 'Traversed graph layers; returned top-3 nearest segments (distance < 0.18)', durationMs: 38, status: 'done' },
+                { title: 'Verbatim Citation Mapping', detail: 'Cross-validated context and mapped grounded playback timestamp to [04:22 - 04:58]', durationMs: 45, status: 'done' },
+              ]}
+            />
           </div>
         </div>
       )}

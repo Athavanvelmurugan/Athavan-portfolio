@@ -37,8 +37,9 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <motion.button
-      whileHover={{ y: -1.5 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ y: -2, scale: 1.01 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ type: 'spring', stiffness: 600, damping: 28 }}
       className={twMerge(baseStyles, variants[variant], sizes[size], className)}
       {...props}
     >
@@ -47,8 +48,8 @@ export const Button: React.FC<ButtonProps> = ({
       {iconRight && (
         <motion.span
           initial={{ x: 0 }}
-          whileHover={{ x: 3 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          whileHover={{ x: 4 }}
+          transition={{ type: 'spring', stiffness: 600, damping: 25 }}
           className="inline-flex shrink-0 ml-0.5"
         >
           <ArrowRight className="w-4 h-4" />

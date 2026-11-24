@@ -66,10 +66,10 @@ export const Modal: React.FC<ModalProps> = ({
           {/* Modal Card */}
           <motion.div
             layoutId={layoutId}
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.96, y: 14 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col bg-white border border-slate-200/90 rounded-2xl shadow-2xl z-10 overflow-hidden my-auto`}
           >
             {/* Header */}
@@ -79,24 +79,28 @@ export const Modal: React.FC<ModalProps> = ({
                   {title && <h3 className="text-xl font-bold text-slate-900 tracking-tight">{title}</h3>}
                   {subtitle && <p className="text-xs font-medium text-slate-500 mt-1">{subtitle}</p>}
                 </div>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.92 }}
                   onClick={onClose}
                   className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-xl transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
-                </button>
+                </motion.button>
               </div>
             )}
 
             {!title && !subtitle && (
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={onClose}
                 className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer z-20"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
-              </button>
+              </motion.button>
             )}
 
             {/* Content */}
