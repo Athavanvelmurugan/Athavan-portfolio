@@ -5,7 +5,7 @@ import { Badge } from '../ui/Badge';
 import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-react';
 
 export const ModernCareerEvolution: React.FC = () => {
-  const [expandedId, setExpandedId] = useState<string>('ai-software-engineer');
+  const [expandedId, setExpandedId] = useState<string>('ai-engineer');
 
   const toggleExpand = (id: string) => {
     setExpandedId(expandedId === id ? '' : id);

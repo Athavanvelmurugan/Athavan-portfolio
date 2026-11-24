@@ -2,7 +2,7 @@ import type { MetricItem } from '../types';
 
 export const PERSONAL_DATA = {
   name: 'Athavan V',
-  title: 'AI Software Engineer',
+  title: 'AI Engineer',
   location: 'Chennai, Tamil Nadu, India',
   phone: '+91 7550326062',
   email: 'athavanvelmurugan@gmail.com',
@@ -11,11 +11,11 @@ export const PERSONAL_DATA = {
   whatsapp: 'https://wa.me/917550326062?text=Hi%20Athavan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you.',
   
   tagline: 'I build intelligent systems that solve real-world problems.',
-  bio: 'AI Software Engineer specializing in LLM applications, RAG systems, backend architecture, multi-tenant platforms, and intelligent automation.',
+  bio: 'AI Engineer specializing in LLM applications, RAG systems, backend architecture, multi-tenant platforms, and intelligent automation.',
   
   philosophy: `Software development is not just about writing code; it is about understanding complex domain boundaries, establishing robust architectural patterns, and building resilient data pipelines. Every system I build balances performance, security, maintainability, and measurable AI-driven impact.`,
 
-  careerObjective: `AI Software Engineer with hands-on full-stack experience shipping production applications that integrate LLM-powered features — AI chatbots, OCR-based document extraction, and AI-driven summarization/prediction — using Python, React, and PostgreSQL. Proven ability to build end-to-end AI-driven modules for enterprise ERP and healthcare platforms.`,
+  careerObjective: `AI Engineer with hands-on full-stack experience shipping production applications that integrate LLM-powered features — AI chatbots, OCR-based document extraction, and AI-driven summarization/prediction — using Python, React, and PostgreSQL. Proven ability to build end-to-end AI-driven modules for enterprise ERP and healthcare platforms.`,
 
   education: {
     degree: 'Bachelor of Engineering – Information Technology',

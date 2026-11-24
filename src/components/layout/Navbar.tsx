@@ -95,13 +95,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 Athavan V
               </span>
               <span className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase -mt-0.5">
-                AI Software Engineer
+                AI Engineer
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 p-1 rounded-full border border-slate-200/60 backdrop-blur-xs">
+          {/* Desktop Nav Links with Scrolltide Gliding Active Pill */}
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-full border border-slate-200/80 backdrop-blur-md shadow-inner">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -109,13 +109,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                   key={link.id}
                   href={link.href}
                   onClick={() => setActiveSection(link.id)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                  className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 select-none ${
                     isActive
-                      ? 'bg-white text-blue-600 shadow-xs border border-slate-200/50 font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                      ? 'text-blue-600 font-bold'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {link.name}
+                  {/* Gliding Pill Indicator */}
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-nav-pill"
+                      className="absolute inset-0 rounded-full bg-white shadow-xs border border-slate-200/70"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{link.name}</span>
                 </a>
               );
             })}

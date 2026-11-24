@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Project } from '../../types';
 import { Badge } from '../ui/Badge';
@@ -10,15 +10,43 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   return (
     <motion.div
       layoutId={`project-card-${project.id}`}
-      whileHover={{ y: -5 }}
+      whileHover={{ y: -6 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
       onClick={() => onSelect(project)}
-      className="group bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="relative group bg-white border border-slate-200/90 hover:border-blue-400/80 rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden"
+      style={{
+        boxShadow: isHovered
+          ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 20px 30px -10px rgba(37, 99, 235, 0.08)'
+          : undefined,
+      }}
     >
-      <div>
+      {/* Scrolltide Dynamic Cursor-Following Spotlight Overlay */}
+      <div
+        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300 z-0"
+        style={{
+          background: `radial-gradient(380px circle at ${mousePos.x}px ${mousePos.y}px, rgba(37, 99, 235, 0.08), transparent 80%)`,
+          opacity: isHovered ? 1 : 0,
+        }}
+      />
+
+      <div className="relative z-10">
         {/* Header Category & Badge */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <Badge variant="blue" size="sm" dot>
@@ -83,7 +111,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
       </div>
 
       {/* Footer Explore Button */}
-      <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-blue-600 group-hover:text-blue-700">
+      <div className="relative z-10 mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-blue-600 group-hover:text-blue-700">
         <span>Explore Case Study & Architecture</span>
         <motion.span
           className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white transition-colors"

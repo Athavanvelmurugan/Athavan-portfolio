@@ -116,7 +116,7 @@ export const ContactSection: React.FC = () => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title="Send Direct Message to Athavan V"
-        subtitle="AI Software Engineer • Chennai, India"
+        subtitle="AI Engineer • Chennai, India"
         maxWidth="md"
       >
         {formSubmitted ? (

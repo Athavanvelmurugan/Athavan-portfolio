@@ -11,8 +11,8 @@ export const CAREER_EVOLUTION = [
 
 export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
-    id: 'ai-software-engineer',
-    title: 'AI Software Engineer',
+    id: 'ai-engineer',
+    title: 'AI Engineer',
     company: 'Annular Technologies',
     location: 'Chennai, Tamil Nadu',
     period: 'Jan 2026 – Present',

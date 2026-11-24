@@ -17,7 +17,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   const fullResumeText = `
 ATHAVAN V
-AI Software Engineer
+AI Engineer
 Chennai, Tamil Nadu | +91 7550326062 | athavanvelmurugan@gmail.com
 LinkedIn: linkedin.com/in/athavan-v | GitHub: github.com/Athavanvelmurugan
 
@@ -26,7 +26,7 @@ ${PERSONAL_DATA.careerObjective}
 
 WORK EXPERIENCE
 
-AI Software Engineer — Annular Technologies (Jan 2026 – Present)
+AI Engineer — Annular Technologies (Jan 2026 – Present)
 Location: Chennai, Tamil Nadu
 ${WORK_EXPERIENCE[0].detailedBullets.map(bullet => `• ${bullet}`).join('\n')}
 
@@ -59,7 +59,7 @@ ACHIEVEMENTS & CERTIFICATIONS
     const element = document.createElement('a');
     const file = new Blob([fullResumeText], { type: 'text/plain' });
     element.href = URL.createObjectURL(file);
-    element.download = 'Athavan_V_AI_Software_Engineer_Resume.txt';
+    element.download = 'Athavan_V_AI_Engineer_Resume.txt';
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
@@ -70,7 +70,7 @@ ACHIEVEMENTS & CERTIFICATIONS
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Curriculum Vitae" subtitle="Athavan V — AI Software Engineer" maxWidth="4xl">
+    <Modal isOpen={isOpen} onClose={onClose} title="Curriculum Vitae" subtitle="Athavan V — AI Engineer" maxWidth="4xl">
       <div className="space-y-6">
         {/* Action Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 border border-slate-200/80 rounded-xl print:hidden">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { Button } from '../ui/Button';
+import { LiquidGlassButton } from '../ui/LiquidGlassButton';
 import { Badge } from '../ui/Badge';
 import { RotatingKeyword } from './RotatingKeyword';
 import { HeroArchitecture } from './HeroArchitecture';
@@ -50,7 +51,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
             {/* Step 1: Label */}
             <motion.div variants={itemVariants} className="flex items-center gap-2 mb-4">
               <Badge variant="blue" size="md" dot>
-                AI SOFTWARE ENGINEER
+                AI ENGINEER
               </Badge>
               <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
                 <MapPin className="w-3 h-3 text-slate-400" /> Chennai, India
@@ -90,9 +91,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               className="flex flex-wrap items-center gap-4 mt-8"
             >
               <a href="#systems">
-                <Button variant="primary" size="lg" iconRight>
+                <LiquidGlassButton size="lg">
                   Explore My Work
-                </Button>
+                </LiquidGlassButton>
               </a>
               <Button
                 variant="outline"

@@ -45,23 +45,46 @@ export const HowIBuildSystems: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Scroll Steps */}
-          <div className="lg:col-span-7 space-y-8">
+          {/* Right Column: Interactive Scroll Steps with Scrolltide Step Path */}
+          <div className="lg:col-span-7 relative pl-4 sm:pl-8 space-y-8">
+            {/* Scrolltide Continuous Vertical Step Path Conduit */}
+            <div className="absolute left-0 top-8 bottom-8 w-0.5 bg-slate-200">
+              {/* Active Progress Conduit Bar */}
+              <motion.div
+                className="w-full bg-gradient-to-b from-blue-600 via-indigo-500 to-blue-400 rounded-full"
+                animate={{
+                  height: `${((activeStep + 1) / HOW_I_BUILD_SYSTEMS_STEPS.length) * 100}%`,
+                }}
+                transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+              />
+            </div>
+
             {HOW_I_BUILD_SYSTEMS_STEPS.map((step, idx) => {
               const isActive = activeStep === idx;
               return (
-                <motion.div
-                  key={step.number}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  onViewportEnter={() => setActiveStep(idx)}
-                  className={`p-8 rounded-3xl border transition-all duration-300 ${
-                    isActive
-                      ? 'bg-slate-50 border-blue-300 shadow-lg shadow-blue-500/5'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
-                  }`}
-                >
+                <div key={step.number} className="relative">
+                  {/* Step Path Node Indicator */}
+                  <motion.div
+                    animate={{
+                      scale: isActive ? 1.25 : 1,
+                      backgroundColor: isActive ? '#2563eb' : '#cbd5e1',
+                      borderColor: isActive ? '#93c5fd' : '#ffffff',
+                    }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                    className="absolute -left-[21px] sm:-left-[37px] top-8 w-3 h-3 rounded-full border-2 border-white shadow-xs z-10"
+                  />
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    onViewportEnter={() => setActiveStep(idx)}
+                    className={`p-8 rounded-3xl border transition-all duration-300 ${
+                      isActive
+                        ? 'bg-slate-50 border-blue-300 shadow-xl shadow-blue-500/5'
+                        : 'bg-white border-slate-200 hover:border-slate-300 shadow-xs'
+                    }`}
+                  >
                   {/* Step Header */}
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono font-bold text-blue-600 bg-blue-100/80 px-3 py-1 rounded-full">
@@ -112,8 +135,9 @@ export const HowIBuildSystems: React.FC = () => {
                     ))}
                   </div>
                 </motion.div>
-              );
-            })}
+              </div>
+            );
+          })}
           </div>
 
         </div>
