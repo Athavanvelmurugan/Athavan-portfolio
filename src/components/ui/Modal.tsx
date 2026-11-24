@@ -9,7 +9,6 @@ interface ModalProps {
   subtitle?: string;
   children: React.ReactNode;
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '4xl' | '6xl';
-  layoutId?: string;
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -19,7 +18,6 @@ export const Modal: React.FC<ModalProps> = ({
   subtitle,
   children,
   maxWidth = '4xl',
-  layoutId,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -50,26 +48,34 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <motion.div
+          key="modal-portal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        >
           {/* Backdrop */}
           <motion.div
+            key="modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/40 backdrop-blur-md"
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-md"
           />
 
           {/* Modal Card */}
           <motion.div
-            layoutId={layoutId}
-            initial={{ opacity: 0, scale: 0.96, y: 14 }}
+            key="modal-card"
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 14 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col bg-white border border-slate-200/90 rounded-2xl shadow-2xl z-10 overflow-hidden my-auto`}
           >
             {/* Header */}
@@ -106,7 +112,7 @@ export const Modal: React.FC<ModalProps> = ({
             {/* Content */}
             <div className="flex-1 overflow-y-auto p-6 sm:p-8">{children}</div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

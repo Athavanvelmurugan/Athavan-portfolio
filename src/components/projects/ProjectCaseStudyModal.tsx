@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Project } from '../../types';
 import { Modal } from '../ui/Modal';
 import { Badge } from '../ui/Badge';
@@ -12,10 +12,20 @@ interface ProjectCaseStudyModalProps {
 }
 
 export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
-  project,
+  project: incomingProject,
   isOpen,
   onClose,
 }) => {
+  // Retain cached project so AnimatePresence can gracefully run the exit transition on close
+  const [cachedProject, setCachedProject] = useState<Project | null>(incomingProject);
+
+  useEffect(() => {
+    if (incomingProject) {
+      setCachedProject(incomingProject);
+    }
+  }, [incomingProject]);
+
+  const project = incomingProject || cachedProject;
   if (!project) return null;
 
   return (
@@ -25,7 +35,6 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
       title={project.title}
       subtitle={`${project.subtitle} • ${project.category}`}
       maxWidth="6xl"
-      layoutId={`project-card-${project.id}`}
     >
       <div className="space-y-12 py-2">
         {/* Overview Header Banner */}

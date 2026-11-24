@@ -42,7 +42,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
   return (
     <motion.div
-      layoutId={`project-card-${project.id}`}
       style={{
         rotateX,
         rotateY,
@@ -51,8 +50,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 25px 35px -12px rgba(37, 99, 235, 0.12)'
           : undefined,
       }}
-      whileHover={{ y: -8 }}
-      transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => onSelect(project)}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
