@@ -36,7 +36,7 @@ export interface Project {
   solutionDetails: string;
   keyDecisions: KeyDecision[];
   impactMetrics: { label: string; value: string }[];
-  liveSimType?: 'health' | 'test-auto' | 'erp';
+  liveSimType?: 'health' | 'test-auto' | 'videoatlas' | 'erp';
 }
 
 export interface ExperienceItem {

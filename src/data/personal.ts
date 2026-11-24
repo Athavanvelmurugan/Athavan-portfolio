@@ -15,7 +15,7 @@ export const PERSONAL_DATA = {
   
   philosophy: `Software development is not just about writing code; it is about understanding complex domain boundaries, establishing robust architectural patterns, and building resilient data pipelines. Every system I build balances performance, security, maintainability, and measurable AI-driven impact.`,
 
-  careerObjective: `AI Engineer with hands-on full-stack experience shipping production applications that integrate LLM-powered features — AI chatbots, OCR-based document extraction, and AI-driven summarization/prediction — using Python, React, and PostgreSQL. Proven ability to build end-to-end AI-driven modules for enterprise ERP and healthcare platforms.`,
+  careerObjective: `AI Engineer with hands-on full-stack experience shipping production applications that integrate LLM-powered features — AI chatbots, OCR-based document extraction, and AI-driven summarization/prediction — using Python, React, and PostgreSQL. Proven ability to build end-to-end AI-driven modules for video intelligence, healthcare, and enterprise platforms.`,
 
   education: {
     degree: 'Bachelor of Engineering – Information Technology',
@@ -45,7 +45,7 @@ export const PERSONAL_DATA = {
     'LLM INTEGRATION',
     'BACKEND ARCHITECTURE',
     'INTELLIGENT AUTOMATION',
-    'MULTI-TENANT ERP',
+    'MULTIMODAL VIDEO INTELLIGENCE',
     'FASTAPI & SPRING BOOT',
     'AZURE OPENAI & AWS BEDROCK',
   ],
@@ -66,9 +66,9 @@ export const ENGINEERING_METRICS: MetricItem[] = [
   },
   {
     value: '3+',
-    label: 'Major Enterprise Platforms',
-    sublabel: 'Healthcare, ERP, Self-Healing QA',
-    description: 'Production systems shipped with strict multi-tenancy isolation, RBAC security, and dynamic metadata architecture.',
+    label: 'Major Production Systems',
+    sublabel: 'Video AI, Healthcare, Self-Healing QA',
+    description: 'Production AI systems shipped with multimodal pipelines, RAG with pgvector HNSW search, and GraphRAG self-healing loops.',
   },
   {
     value: 'Backend',

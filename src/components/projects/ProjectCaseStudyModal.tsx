@@ -2,7 +2,7 @@ import React from 'react';
 import type { Project } from '../../types';
 import { Modal } from '../ui/Modal';
 import { Badge } from '../ui/Badge';
-import { TestAutomationSimulator, MultiTenantInheritanceSimulator } from './LiveSimulators';
+import { TestAutomationSimulator, MultiTenantInheritanceSimulator, VideoAtlasSimulator } from './LiveSimulators';
 import { Cpu, CheckCircle2 } from 'lucide-react';
 
 interface ProjectCaseStudyModalProps {
@@ -114,6 +114,13 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               <div className="pt-4">
                 <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Live Interactive Repair Agent Simulation</h5>
                 <TestAutomationSimulator />
+              </div>
+            )}
+
+            {project.liveSimType === 'videoatlas' && (
+              <div className="pt-4">
+                <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Live Interactive Multimodal Video RAG & Ingestion Simulator</h5>
+                <VideoAtlasSimulator />
               </div>
             )}
 

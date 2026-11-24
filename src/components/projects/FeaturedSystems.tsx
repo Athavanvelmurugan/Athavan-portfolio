@@ -13,9 +13,9 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
 
   const categories = [
     'All',
+    'Multimodal AI & Video Intelligence',
     'Healthcare AI & RAG',
     'Autonomous AI & Agents',
-    'Enterprise Backend & Multi-Tenancy',
   ];
 
   const filteredProjects = selectedCategory === 'All'

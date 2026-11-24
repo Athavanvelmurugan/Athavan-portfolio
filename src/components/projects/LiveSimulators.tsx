@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, CheckCircle2, RefreshCw, Sparkles, Terminal, Layers } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, RefreshCw, Sparkles, Terminal, Layers, Video, BookOpen, Clock, Play } from 'lucide-react';
 
 // Simulator 1: Self-Healing Test Simulator
 export const TestAutomationSimulator: React.FC = () => {
@@ -176,6 +176,149 @@ export const MultiTenantInheritanceSimulator: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
+  );
+};
+
+// Simulator 3: VideoAtlas Multimodal Intelligence & Grounded RAG Simulator
+export const VideoAtlasSimulator: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<'rag' | 'ebook'>('rag');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [pipelineStep, setPipelineStep] = useState(0);
+
+  const pipelineStages = [
+    { label: 'INGESTION', desc: 'yt-dlp streaming audio & video metadata...' },
+    { label: 'WHISPER ASR', desc: 'Transcribing 48kHz audio into timestamped segments...' },
+    { label: 'CHUNKING & EMBEDDING', desc: 'Semantic boundary chunking + 1536d vector generation...' },
+    { label: 'PGVECTOR INDEXING', desc: 'HNSW vector indexing in PostgreSQL (< 45ms lookup)...' },
+    { label: 'GROUNDED RAG', desc: 'LangChain retrieval with verbatim second-level timestamp citations!' },
+  ];
+
+  const handleSimulate = () => {
+    if (isProcessing) return;
+    setIsProcessing(true);
+    setPipelineStep(1);
+
+    let current = 1;
+    const interval = setInterval(() => {
+      current += 1;
+      if (current < pipelineStages.length) {
+        setPipelineStep(current);
+      } else {
+        clearInterval(interval);
+        setIsProcessing(false);
+      }
+    }, 900);
+  };
+
+  return (
+    <div className="bg-slate-950 text-slate-100 rounded-2xl p-5 border border-slate-800 font-mono text-xs shadow-inner">
+      <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div className="flex items-center gap-2">
+          <Video className="w-4 h-4 text-blue-400" />
+          <span className="font-bold text-slate-200">VideoAtlas Multimodal Intelligence Engine</span>
+        </div>
+        <button
+          onClick={handleSimulate}
+          disabled={isProcessing}
+          className="flex items-center gap-1.5 px-3 py-1 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-sans text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
+          {isProcessing ? 'Processing Video...' : 'Simulate Pipeline'}
+        </button>
+      </div>
+
+      {/* Simulator Mode Tabs */}
+      <div className="flex items-center gap-2 mb-4">
+        <button
+          onClick={() => setActiveTab('rag')}
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+            activeTab === 'rag' ? 'bg-blue-600/30 text-blue-300 border border-blue-500/40' : 'bg-slate-900 text-slate-400 hover:bg-slate-800'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          Grounded RAG & Timestamp Citations
+        </button>
+        <button
+          onClick={() => setActiveTab('ebook')}
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+            activeTab === 'ebook' ? 'bg-blue-600/30 text-blue-300 border border-blue-500/40' : 'bg-slate-900 text-slate-400 hover:bg-slate-800'
+          }`}
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          Video-to-Book Publishing Engine
+        </button>
+      </div>
+
+      {/* Live Pipeline State Bar */}
+      {isProcessing && (
+        <div className="mb-4 p-3 bg-slate-900 rounded-xl border border-slate-800">
+          <div className="flex items-center gap-2 text-blue-400 font-bold mb-1">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
+            <span>STAGE 0{pipelineStep + 1}: {pipelineStages[pipelineStep]?.label}</span>
+          </div>
+          <p className="text-[11px] text-slate-400 pl-4 font-sans">{pipelineStages[pipelineStep]?.desc}</p>
+        </div>
+      )}
+
+      {/* Tab 1: Grounded RAG Query Preview */}
+      {activeTab === 'rag' && (
+        <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3 font-sans">
+          <div className="flex items-start gap-2 text-xs">
+            <span className="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono font-bold">USER QUERY:</span>
+            <span className="text-slate-200">"How does HNSW vector indexing accelerate query retrieval in pgvector?"</span>
+          </div>
+
+          <div className="bg-slate-950 p-3.5 rounded-lg border border-slate-800/80 space-y-2">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="text-emerald-400 font-bold flex items-center gap-1 font-mono">
+                <CheckCircle2 className="w-3.5 h-3.5" /> GROUNDED RAG ANSWER
+              </span>
+              <span className="text-slate-500 font-mono text-[10px]">Latency: 38ms • pgvector HNSW</span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              HNSW (Hierarchical Navigable Small World) structures vectors into multi-layer proximity graphs. Instead of brute-force sequential scanning across 1536 dimensions, search starts at the sparsest top layer and zooms in, achieving logarithmic time complexity during nearest neighbor search.
+            </p>
+            {/* Clickable Grounded Timestamp Citation */}
+            <div className="flex items-center gap-2 pt-1 border-t border-slate-800/60 font-mono text-[11px]">
+              <span className="text-slate-500">Cited Video Segment:</span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-600/20 text-blue-300 border border-blue-500/30 cursor-pointer hover:bg-blue-600/40 transition-colors">
+                <Clock className="w-3 h-3 text-blue-400" /> 04:22 - 04:58
+                <Play className="w-2.5 h-2.5 ml-0.5 fill-current" />
+              </span>
+              <span className="text-slate-500 text-[10px]">(Jump directly to playback)</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Video-to-Book Publishing Preview */}
+      {activeTab === 'ebook' && (
+        <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3 font-sans">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-bold text-slate-200 flex items-center gap-1.5 font-mono">
+              <BookOpen className="w-3.5 h-3.5 text-blue-400" /> Automated Video-to-Book Output
+            </span>
+            <span className="text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded-full font-mono">
+              PDF Generated in 7.4s
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono">
+            <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
+              <span className="text-slate-500 block text-[10px]">Multilingual Reshaping:</span>
+              <span className="text-slate-200 font-semibold">Tamil, Hindi & English</span>
+            </div>
+            <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
+              <span className="text-slate-500 block text-[10px]">Formatting Engine:</span>
+              <span className="text-slate-200 font-semibold">ReportLab + PyMuPDF</span>
+            </div>
+            <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
+              <span className="text-slate-500 block text-[10px]">Extracted Syntax:</span>
+              <span className="text-blue-400 font-semibold">Syntax Highlighted Code</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

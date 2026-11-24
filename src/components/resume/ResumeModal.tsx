@@ -39,9 +39,9 @@ Bachelor of Engineering – Information Technology (Jul 2021 – May 2025)
 Bharath Institute of Higher Education and Research, Tambaram, Tamil Nadu | CGPA: 8.15 / 10
 
 TECHNICAL SKILLS
-• AI / LLM: OpenAI, Gemini, Claude, Azure OpenAI, AWS Bedrock, GraphRAG, MCP, RAG Systems, OCR Document Extraction
-• Backend: Python, FastAPI, Java 8, Spring Boot, REST Microservices, Pydantic, SQLAlchemy
-• Databases & Tools: PostgreSQL, MySQL, Hibernate, Redis, Celery, Docker, Playwright, Git & GitHub
+• AI / LLM: OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG, LLM-powered chatbots, OCR document extraction, prompt engineering
+• Backend: FastAPI, Spring Boot, Spring MVC, RESTful APIs, Microservices, Python, Java 8, Pydantic, SQLAlchemy | Frontend: React, Next.js
+• Databases & Tools: PostgreSQL, pgvector (HNSW), MySQL, Spring Data JPA, Hibernate, Redis, Celery, Docker, Playwright, Git & GitHub
 
 ACHIEVEMENTS & CERTIFICATIONS
 • Solved 300+ DSA problems on LeetCode/HackerRank/GeeksforGeeks
@@ -166,19 +166,19 @@ ACHIEVEMENTS & CERTIFICATIONS
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
                 <span className="font-bold text-slate-900">AI & LLM Systems</span>
-                <p className="text-slate-600 mt-1">Azure OpenAI, AWS Bedrock, GraphRAG, MCP, RAG Systems, Hybrid OCR (PaddleOCR/Azure AI), Prompt Engineering</p>
+                <p className="text-slate-600 mt-1">OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG Systems, Hybrid OCR (PaddleOCR/Azure AI), Azure OpenAI, AWS Bedrock, GraphRAG, MCP</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
                 <span className="font-bold text-slate-900">Backend & Core Languages</span>
-                <p className="text-slate-600 mt-1">Python, FastAPI, Java 8, Spring Boot, REST Microservices, Pydantic, SQLAlchemy, Multithreading</p>
+                <p className="text-slate-600 mt-1">FastAPI, Python, Java 8, Spring Boot, Spring MVC, RESTful Microservices, Next.js, React, ReportLab, Pydantic, SQLAlchemy</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
                 <span className="font-bold text-slate-900">Databases & Caching</span>
-                <p className="text-slate-600 mt-1">PostgreSQL (Schema Isolation, JSONB, Closure Tables), MySQL, Spring Data JPA/Hibernate, Redis</p>
+                <p className="text-slate-600 mt-1">PostgreSQL, pgvector (HNSW Indexing), MySQL, Spring Data JPA, Hibernate ORM, Redis, Schema Isolation, JSONB</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
                 <span className="font-bold text-slate-900">Automation & Tooling</span>
-                <p className="text-slate-600 mt-1">Playwright, Celery Task Queues, WebSockets, Docker, Git & GitHub, Maven, Swagger</p>
+                <p className="text-slate-600 mt-1">Playwright, Postman, Swagger, Celery Task Queues, Docker, Git & GitHub, Maven, WebSockets</p>
               </div>
             </div>
           </div>
