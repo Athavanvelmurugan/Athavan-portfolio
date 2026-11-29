@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
@@ -19,6 +19,8 @@ export const Modal: React.FC<ModalProps> = ({
   children,
   maxWidth = '4xl',
 }) => {
+  const titleId = useId();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -55,8 +57,8 @@ export const Modal: React.FC<ModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto print:static print:inset-auto print:block print:p-0 print:overflow-visible"
         >
           {/* Backdrop */}
           <motion.div
@@ -64,32 +66,42 @@ export const Modal: React.FC<ModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-md"
+            aria-hidden="true"
+            className="fixed inset-0 bg-slate-950/60 print:hidden"
           />
 
           {/* Modal Card */}
           <motion.div
             key="modal-card"
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={title ? titleId : undefined}
+            aria-label={!title ? 'Dialog' : undefined}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col bg-white border border-slate-200/90 rounded-2xl shadow-2xl z-10 overflow-hidden my-auto`}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col bg-white border border-slate-200/90 rounded-2xl shadow-2xl z-10 overflow-hidden my-auto print:max-w-none print:max-h-none print:overflow-visible print:shadow-none print:border-none print:rounded-none print:my-0`}
           >
             {/* Header */}
             {(title || subtitle) && (
-              <div className="flex items-start justify-between p-6 border-b border-slate-100 bg-slate-50/50 shrink-0">
-                <div>
-                  {title && <h3 className="text-xl font-bold text-slate-900 tracking-tight">{title}</h3>}
+              <div className="flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-slate-100 bg-slate-50/50 shrink-0 print:hidden">
+                <div className="min-w-0">
+                  {title && (
+                    <h3 id={titleId} className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                      {title}
+                    </h3>
+                  )}
                   {subtitle && <p className="text-xs font-medium text-slate-500 mt-1">{subtitle}</p>}
                 </div>
                 <motion.button
+                  type="button"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.92 }}
                   onClick={onClose}
-                  className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-xl transition-colors cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-xl transition-colors cursor-pointer shrink-0"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -99,10 +111,11 @@ export const Modal: React.FC<ModalProps> = ({
 
             {!title && !subtitle && (
               <motion.button
+                type="button"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={onClose}
-                className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer z-20"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer z-20 print:hidden"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -110,7 +123,7 @@ export const Modal: React.FC<ModalProps> = ({
             )}
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-8">{children}</div>
+            <div className="flex-1 overflow-y-auto p-5 sm:p-8 print:overflow-visible print:p-0">{children}</div>
           </motion.div>
         </motion.div>
       )}

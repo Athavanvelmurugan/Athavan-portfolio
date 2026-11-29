@@ -42,9 +42,11 @@ export const ModernCareerEvolution: React.FC = () => {
                 }`}
               >
                 {/* Role Accordion Header */}
-                <div
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
                   onClick={() => toggleExpand(role.id)}
-                  className="p-4 sm:p-6 lg:p-8 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 select-none"
+                  className="w-full text-left p-4 sm:p-6 lg:p-8 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 select-none"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 font-bold">
@@ -61,10 +63,10 @@ export const ModernCareerEvolution: React.FC = () => {
 
                       <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 mt-1.5 font-medium">
                         <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-slate-400" /> {role.period}
+                          <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" /> {role.period}
                         </span>
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400" /> {role.location}
+                          <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" /> {role.location}
                         </span>
                       </div>
                     </div>
@@ -74,14 +76,14 @@ export const ModernCareerEvolution: React.FC = () => {
                     <span className="text-xs font-semibold text-blue-600 hidden sm:inline">
                       {isExpanded ? 'Hide Details' : 'Expand Details'}
                     </span>
-                    <button
+                    <span
+                      aria-hidden="true"
                       className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
-                      aria-label="Toggle details"
                     >
                       {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-                    </button>
+                    </span>
                   </div>
-                </div>
+                </button>
 
                 {/* Expandable Role Details */}
                 <AnimatePresence>

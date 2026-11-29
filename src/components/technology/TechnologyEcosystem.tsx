@@ -20,7 +20,7 @@ export const TechnologyEcosystem: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80 scroll-mt-12">
+    <section id="skills" className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

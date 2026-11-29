@@ -14,24 +14,36 @@ import { ResumeModal } from './components/resume/ResumeModal';
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
+
+  const handleSelectProject = (project: Project) => {
+    setSelectedProject(project);
+    setIsProjectModalOpen(true);
+  };
+
+  const handleCloseProjectModal = () => {
+    setIsProjectModalOpen(false);
+  };
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900">
-      {/* Dynamic Navigation Bar */}
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+      <div className={isResumeOpen ? 'print:hidden' : ''}>
+        {/* Dynamic Navigation Bar */}
+        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* Main Content Sections - 5 High-Impact Core Sections */}
-      <main>
-        <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
-        <ExpertiseMarquee />
-        <FeaturedSystems onSelectProject={(project) => setSelectedProject(project)} />
-        <TechnologyEcosystem />
-        <ModernCareerEvolution />
-        <ContactSection />
-      </main>
+        {/* Main Content Sections */}
+        <main>
+          <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
+          <ExpertiseMarquee />
+          <FeaturedSystems onSelectProject={handleSelectProject} />
+          <TechnologyEcosystem />
+          <ModernCareerEvolution />
+          <ContactSection />
+        </main>
 
-      {/* Footer */}
-      <Footer onOpenResume={() => setIsResumeOpen(true)} />
+        {/* Footer */}
+        <Footer onOpenResume={() => setIsResumeOpen(true)} />
+      </div>
 
       {/* Interactive Modals */}
       <ResumeModal
@@ -41,8 +53,8 @@ export function App() {
 
       <ProjectCaseStudyModal
         project={selectedProject}
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
+        isOpen={isProjectModalOpen}
+        onClose={handleCloseProjectModal}
       />
     </div>
   );

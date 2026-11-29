@@ -1,14 +1,5 @@
 import type { ExperienceItem } from '../types';
 
-export const CAREER_EVOLUTION = [
-  { step: '01', title: 'JAVA BACKEND', focus: 'Core Java, OOP, Data Structures, Collections, Multithreading' },
-  { step: '02', title: 'SPRING BOOT', focus: 'REST APIs, Microservices, Spring Security, Hibernate ORM, PostgreSQL' },
-  { step: '03', title: 'PYTHON + FASTAPI', focus: 'Async Python, High-concurrency Services, Pydantic, SQLAlchemy, WebSockets' },
-  { step: '04', title: 'LLM APPLICATIONS', focus: 'OpenAI GPT-4, Azure OpenAI, Claude 3.5 Sonnet, Prompt Engineering' },
-  { step: '05', title: 'RAG SYSTEMS', focus: 'Vector Embeddings, Semantic Caching, Hybrid OCR, Clinical Assistant' },
-  { step: '06', title: 'AUTONOMOUS AI', focus: 'GraphRAG, MCP Agents, AST Code Property Graphs, Self-Healing Automation' },
-];
-
 export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
     id: 'ai-engineer',
@@ -29,11 +20,11 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       'Autonomous AI Test Automation & Self-Healing QA Platform',
     ],
     detailedBullets: [
-      'Architect and ship production full-stack AI services. Pair FastAPI backends and React frontends with foundation model pipelines.',
-      'Design PostgreSQL schemas, pgvector HNSW indexes, and strict tenant isolation across healthcare and knowledge apps.',
-      'Build multimodal ingestion pipelines using Whisper ASR transcription and async Celery + Redis task queues.',
-      'Implement grounded RAG with semantic vector caching on Azure OpenAI and AWS Bedrock for low latency and accurate citations.',
-      'Establish automated QA infrastructure using Playwright and Tree-sitter AST static analysis for continuous verification.',
+      'Architect and ship production full-stack AI services. Pair FastAPI backends and React frontends with LLM pipelines.',
+      'Design PostgreSQL schemas and pgvector HNSW indexes. Enforce strict tenant isolation across healthcare and knowledge apps.',
+      'Build multimodal ingestion pipelines. Combine Whisper ASR transcription with async Celery and Redis task queues.',
+      'Implement grounded RAG with semantic vector caching on Azure OpenAI and AWS Bedrock for accurate citations.',
+      'Establish automated QA infrastructure using Playwright and Tree-sitter AST analysis for continuous verification.',
     ],
     technologies: [
       'Python',

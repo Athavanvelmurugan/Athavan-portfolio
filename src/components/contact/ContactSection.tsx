@@ -9,8 +9,8 @@ export const ContactSection: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-
   const [mailtoDraftUrl, setMailtoDraftUrl] = useState<string>('');
 
   const handleCopyEmail = () => {
@@ -19,11 +19,28 @@ export const ContactSection: React.FC = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleOpenModal = () => {
+    setFormSubmitted(false);
+    setFormError('');
+    setMailtoDraftUrl('');
+    setIsModalOpen(true);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name.trim()}`);
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanMessage = formData.message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanMessage) {
+      setFormError('Please enter your name, a valid email address, and a message.');
+      return;
+    }
+
+    setFormError('');
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${cleanName}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+      `Name: ${cleanName}\nEmail: ${cleanEmail}\n\n${cleanMessage}`
     );
     const mailtoUrl = `mailto:${PERSONAL_DATA.email}?subject=${subject}&body=${body}`;
     setMailtoDraftUrl(mailtoUrl);
@@ -31,11 +48,8 @@ export const ContactSection: React.FC = () => {
     window.location.href = mailtoUrl;
   };
 
-  const handleResetModal = () => {
+  const handleCloseModal = () => {
     setIsModalOpen(false);
-    setFormSubmitted(false);
-    setMailtoDraftUrl('');
-    setFormData({ name: '', email: '', message: '' });
   };
 
   return (
@@ -48,7 +62,7 @@ export const ContactSection: React.FC = () => {
           <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-3xl relative z-10 space-y-5 sm:space-y-6">
-            <span className="text-xs font-mono font-bold tracking-wider text-blue-400 uppercase bg-slate-800 px-3.5 py-1.5 rounded-full border border-slate-700">
+            <span className="text-xs font-mono font-bold tracking-wider text-blue-400 uppercase bg-slate-800 px-3.5 py-1.5 rounded-full border border-slate-700 inline-block">
               Get In Touch
             </span>
 
@@ -91,7 +105,7 @@ export const ContactSection: React.FC = () => {
                 size="lg"
                 className="bg-slate-800 text-white hover:bg-slate-700 hover:text-white border-slate-700 hover:border-slate-600 shadow-sm"
                 iconLeft={<Mail className="w-4 h-4 text-blue-400" />}
-                onClick={() => setIsModalOpen(true)}
+                onClick={handleOpenModal}
               >
                 Email Me Direct
               </Button>
@@ -99,21 +113,22 @@ export const ContactSection: React.FC = () => {
 
             {/* Quick Contact Info Strip */}
             <div className="pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-400">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                <span className="text-slate-200">{PERSONAL_DATA.email}</span>
+                <span className="text-slate-200 break-all">{PERSONAL_DATA.email}</span>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 text-slate-400 hover:text-white transition-colors cursor-pointer rounded-lg"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 text-slate-400 hover:text-white transition-colors cursor-pointer rounded-lg shrink-0"
                   title="Copy Email"
                   aria-label="Copy Email"
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-emerald-400 shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
                 </button>
               </div>
 
               <div className="flex items-center gap-2 text-slate-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 <span>Available for AI Engineering opportunities</span>
               </div>
             </div>
@@ -126,7 +141,7 @@ export const ContactSection: React.FC = () => {
       {/* Direct Email Modal */}
       <Modal
         isOpen={isModalOpen}
-        onClose={handleResetModal}
+        onClose={handleCloseModal}
         title="Send Direct Message to Athavan V"
         subtitle="AI Engineer • Chennai, India"
         maxWidth="md"
@@ -138,7 +153,7 @@ export const ContactSection: React.FC = () => {
             </div>
             <h3 className="text-lg font-bold text-slate-900">Email Draft Opened</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Your mail app should open a pre-filled message to <span className="font-mono text-slate-800">{PERSONAL_DATA.email}</span>. If nothing opened, use the button below or copy the address.
+              Your mail app should open a pre-filled message to <span className="font-mono text-slate-800 break-all">{PERSONAL_DATA.email}</span>. If nothing opened, use the button below or copy the address.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               {mailtoDraftUrl && (
@@ -152,13 +167,18 @@ export const ContactSection: React.FC = () => {
               <Button variant="outline" size="md" onClick={handleCopyEmail}>
                 {copied ? 'Copied Email' : 'Copy Email Address'}
               </Button>
-              <Button variant="secondary" size="md" onClick={handleResetModal}>
+              <Button variant="secondary" size="md" onClick={handleCloseModal}>
                 Done
               </Button>
             </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
+            {formError && (
+              <p role="alert" className="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                {formError}
+              </p>
+            )}
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
               <input
@@ -195,7 +215,7 @@ export const ContactSection: React.FC = () => {
               />
             </div>
 
-            <div className="pt-2 flex items-center justify-between">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
               <a
                 href={`mailto:${PERSONAL_DATA.email}?subject=Engineering%20Inquiry%20from%20Portfolio`}
                 className="text-xs font-medium text-blue-600 hover:underline"

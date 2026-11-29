@@ -5,12 +5,33 @@ import { Badge } from '../ui/Badge';
 import { PERSONAL_DATA } from '../../data/personal';
 import { WORK_EXPERIENCE } from '../../data/experience';
 import { LinkedinIcon, GithubIcon } from '../ui/SocialIcons';
-import { Download, Copy, Check, Printer, Mail, Phone, MapPin } from 'lucide-react';
+import { Download, Copy, Check, Printer, Mail, Phone, MapPin, Globe } from 'lucide-react';
 
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const RESUME_KEY_PROJECTS = [
+  {
+    title: 'VideoAtlas AI (VideoLearn) — Multimodal Video Intelligence & RAG Platform',
+    period: 'Oct 2026 – Nov 2026',
+    tech: 'Python, FastAPI, PostgreSQL, pgvector, LangChain, Whisper, Next.js, ReportLab, Redis',
+    summary: 'Built an 11-stage ingestion pipeline, grounded RAG chatbot with timestamp citations, and ReportLab Video-to-Book PDF engine.',
+  },
+  {
+    title: 'Remembers Health Intelligence Platform — Multi-Tenant AI Healthcare SaaS',
+    period: 'May 2026 – Jul 2026',
+    tech: 'Python, FastAPI, PostgreSQL, Azure AI, Azure OpenAI, RAG, SQLAlchemy',
+    summary: 'Built schema-per-tenant clinical SaaS with hybrid Azure AI + PaddleOCR extraction, disease-risk analytics, and cached clinical RAG.',
+  },
+  {
+    title: 'Autonomous AI Test Automation & Self-Healing QA Platform',
+    period: 'Jul 2026 – Present',
+    tech: 'Python, FastAPI, AWS Bedrock, GraphRAG, MCP, Playwright, PostgreSQL',
+    summary: 'Built Tree-sitter AST code-graph analysis, Playwright execution telemetry, and GraphRAG self-healing locator repair.',
+  },
+];
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
@@ -19,7 +40,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 ${PERSONAL_DATA.name.toUpperCase()}
 ${PERSONAL_DATA.title}
 ${PERSONAL_DATA.location} | ${PERSONAL_DATA.phone} | ${PERSONAL_DATA.email}
-LinkedIn: ${PERSONAL_DATA.linkedin} | GitHub: ${PERSONAL_DATA.github}
+LinkedIn: ${PERSONAL_DATA.linkedin} | GitHub: ${PERSONAL_DATA.github} | Portfolio: ${PERSONAL_DATA.portfolioUrl}
 
 CAREER OBJECTIVE
 ${PERSONAL_DATA.careerObjective}
@@ -30,6 +51,14 @@ ${WORK_EXPERIENCE.map(
   (exp) => `${exp.title} — ${exp.company} (${exp.period})
 Location: ${exp.location}
 ${exp.detailedBullets.map((bullet) => `• ${bullet}`).join('\n')}`
+).join('\n\n')}
+
+KEY SYSTEMS SHIPPED
+
+${RESUME_KEY_PROJECTS.map(
+  (proj) => `${proj.title} (${proj.period})
+Stack: ${proj.tech}
+• ${proj.summary}`
 ).join('\n\n')}
 
 EDUCATION
@@ -51,18 +80,6 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleDownload = () => {
-    const element = document.createElement('a');
-    const file = new Blob([fullResumeText], { type: 'text/plain' });
-    const objectUrl = URL.createObjectURL(file);
-    element.href = objectUrl;
-    element.download = 'Athavan_V_AI_Engineer_Resume.txt';
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-  };
-
   const handlePrint = () => {
     window.print();
   };
@@ -80,9 +97,14 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
             <Button variant="outline" size="sm" className="min-h-[44px]" onClick={handleCopy} iconLeft={copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}>
               {copied ? 'Copied' : 'Copy Text'}
             </Button>
-            <Button variant="outline" size="sm" className="min-h-[44px]" onClick={handleDownload} iconLeft={<Download className="w-3.5 h-3.5" />}>
-              Download TXT
-            </Button>
+            <a
+              href="/Athavan_V_Resume.pdf"
+              download="Athavan_V_Resume.pdf"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 hover:border-slate-300 shadow-xs transition-all"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0 text-blue-600" />
+              <span>Download PDF</span>
+            </a>
             <Button variant="primary" size="sm" className="min-h-[44px]" onClick={handlePrint} iconLeft={<Printer className="w-3.5 h-3.5" />}>
               Print Resume
             </Button>
@@ -90,22 +112,37 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
         </div>
 
         {/* Printable Resume Document Container */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8 text-slate-900 font-sans print:shadow-none print:border-none print:p-0">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-xs space-y-8 text-slate-900 font-sans print:shadow-none print:border-none print:p-0 print:space-y-5">
           
           {/* Header */}
           <div className="border-b border-slate-200 pb-6">
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{PERSONAL_DATA.name}</h1>
-            <p className="text-lg font-semibold text-blue-600 mt-1">{PERSONAL_DATA.title}</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{PERSONAL_DATA.name}</h1>
+            <p className="text-base sm:text-lg font-semibold text-blue-600 mt-1">{PERSONAL_DATA.title}</p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 mt-4 text-xs text-slate-600 font-medium">
-              <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-slate-400" /> {PERSONAL_DATA.location}</span>
-              <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-slate-400" /> {PERSONAL_DATA.phone}</span>
-              <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-slate-400" /> {PERSONAL_DATA.email}</span>
-              <a href={PERSONAL_DATA.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline">
-                <LinkedinIcon className="w-3.5 h-3.5" /> linkedin.com/in/athavan-v
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-4 text-xs text-slate-600 font-medium">
+              <span className="flex items-center gap-1.5 min-w-0">
+                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span className="break-words">{PERSONAL_DATA.location}</span>
+              </span>
+              <span className="flex items-center gap-1.5 min-w-0">
+                <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span>{PERSONAL_DATA.phone}</span>
+              </span>
+              <span className="flex items-center gap-1.5 min-w-0">
+                <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span className="break-all">{PERSONAL_DATA.email}</span>
+              </span>
+              <a href={PERSONAL_DATA.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
+                <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
+                <span className="break-all">linkedin.com/in/athavan-v</span>
               </a>
-              <a href={PERSONAL_DATA.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline">
-                <GithubIcon className="w-3.5 h-3.5" /> github.com/Athavanvelmurugan
+              <a href={PERSONAL_DATA.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
+                <GithubIcon className="w-3.5 h-3.5 shrink-0" />
+                <span className="break-all">github.com/Athavanvelmurugan</span>
+              </a>
+              <a href={PERSONAL_DATA.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
+                <Globe className="w-3.5 h-3.5 shrink-0" />
+                <span className="break-all">athavan-portfolio.vercel.app</span>
               </a>
             </div>
           </div>
@@ -133,7 +170,7 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
                       <li key={idx} className="leading-relaxed">{bullet}</li>
                     ))}
                   </ul>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap gap-1.5 pt-1 print:hidden">
                     {exp.technologies.map((tech) => (
                       <Badge key={tech} variant="slate" size="sm">{tech}</Badge>
                     ))}
@@ -143,15 +180,32 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
             </div>
           </div>
 
+          {/* Key Projects (synced with Athavan_V_Resume.html) */}
+          <div>
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-4">Shipped AI Systems</h2>
+            <div className="space-y-4">
+              {RESUME_KEY_PROJECTS.map((proj) => (
+                <div key={proj.title} className="border-l-2 border-blue-200 pl-4 space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-sm font-bold text-slate-900">{proj.title}</h3>
+                    <span className="text-xs font-medium text-slate-500">{proj.period}</span>
+                  </div>
+                  <p className="text-xs font-mono text-slate-500">{proj.tech}</p>
+                  <p className="text-xs text-slate-700 leading-relaxed">{proj.summary}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Education */}
           <div>
             <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3">Education</h2>
             <div className="flex flex-wrap items-start justify-between gap-2 text-xs">
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-bold text-slate-900 text-sm">{PERSONAL_DATA.education.degree}</h3>
                 <p className="text-slate-600 font-medium">{PERSONAL_DATA.education.institution}, {PERSONAL_DATA.education.location}</p>
               </div>
-              <div className="text-right">
+              <div className="sm:text-right">
                 <span className="font-semibold text-slate-700">{PERSONAL_DATA.education.period}</span>
                 <p className="text-blue-600 font-bold">CGPA: {PERSONAL_DATA.education.cgpa}</p>
               </div>
@@ -164,7 +218,7 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
                 <span className="font-bold text-slate-900">AI & LLM Systems</span>
-                <p className="text-slate-600 mt-1">OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG Systems, Hybrid OCR (PaddleOCR/Azure AI), Azure OpenAI, AWS Bedrock, GraphRAG, MCP</p>
+                <p className="text-slate-600 mt-1">OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG Systems, Hybrid OCR (PaddleOCR, Azure AI), Azure OpenAI, AWS Bedrock, GraphRAG, MCP</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
                 <span className="font-bold text-slate-900">Backend & Core Languages</span>

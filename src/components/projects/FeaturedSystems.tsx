@@ -23,16 +23,16 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
     : FEATURED_PROJECTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80 scroll-mt-12 relative">
+    <section id="projects" className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10 lg:mb-12">
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="text-xs font-bold tracking-wider text-blue-600 uppercase">
               Production Software Architecture
             </span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap shrink-0">
               3 Systems Shipped
             </span>
           </div>

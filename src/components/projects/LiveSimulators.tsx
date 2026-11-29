@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AlertTriangle, CheckCircle2, RefreshCw, Sparkles, Terminal, Layers, Video, BookOpen, Clock, Play, Brain, ChevronDown, ChevronUp, Zap } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, RefreshCw, Sparkles, Terminal, ShieldCheck, Video, BookOpen, Clock, Play, Brain, ChevronDown, ChevronUp, Zap } from 'lucide-react';
 
-// Amicro AI Reasoning Trace Component
+// AI Reasoning Trace Component
 export interface ReasoningStep {
   title: string;
   detail: string;
@@ -20,30 +20,30 @@ export const AiReasoningTrace: React.FC<{
   return (
     <div className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden font-sans my-2.5">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-2.5 sm:px-3 text-left hover:bg-slate-800/50 transition-colors cursor-pointer"
+        aria-expanded={isOpen}
+        className="w-full min-h-[44px] flex items-center justify-between gap-2 p-2.5 sm:px-3 text-left hover:bg-slate-800/50 transition-colors cursor-pointer"
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <div className="w-5 h-5 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
-            <Brain className="w-3.5 h-3.5 animate-pulse" />
+            <Brain className="w-3.5 h-3.5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-200">
-                AI Chain-of-Thought Reasoning Trace
-              </span>
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-purple-900/50 text-purple-300 border border-purple-700/40">
-                {totalTime}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="text-xs font-semibold text-slate-200">
+              AI Chain-of-Thought Reasoning Trace
+            </span>
+            <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-purple-900/50 text-purple-300 border border-purple-700/40 whitespace-nowrap shrink-0">
+              {totalTime}
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs text-slate-400">
-          <span className="text-[11px] font-mono hidden sm:inline">
+        <div className="flex items-center gap-1.5 text-xs text-slate-400 shrink-0">
+          <span className="text-xs font-mono hidden sm:inline">
             {isOpen ? 'Collapse' : `${steps.length} steps`}
           </span>
-          {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          {isOpen ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
         </div>
       </button>
 
@@ -61,21 +61,21 @@ export const AiReasoningTrace: React.FC<{
                 <div key={idx} className="relative flex items-start gap-2.5 pl-0.5 text-xs">
                   <div className="w-5 h-5 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0 z-10">
                     {s.status === 'done' ? (
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
                     ) : (
-                      <Zap className="w-3 h-3 text-blue-400" />
+                      <Zap className="w-3 h-3 text-blue-400 shrink-0" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-slate-200 text-[11px]">
+                      <span className="font-semibold text-slate-200 text-xs">
                         {s.title}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-500 shrink-0">
+                      <span className="font-mono text-xs text-slate-500 shrink-0">
                         +{s.durationMs}ms
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 font-sans leading-tight mt-0.5">
+                    <p className="text-xs text-slate-400 font-sans leading-snug mt-0.5">
                       {s.detail}
                     </p>
                   </div>
@@ -93,6 +93,15 @@ export const AiReasoningTrace: React.FC<{
 export const TestAutomationSimulator: React.FC = () => {
   const [step, setStep] = useState<number>(0);
   const [isRunning, setIsRunning] = useState<boolean>(false);
+  const intervalRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current !== null) {
+        window.clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
 
   const steps = [
     { label: 'TEST EXECUTION', status: 'normal', text: 'Running Playwright BDD spec TC-849...' },
@@ -105,36 +114,43 @@ export const TestAutomationSimulator: React.FC = () => {
 
   const handleRunSimulation = () => {
     if (isRunning) return;
+    if (intervalRef.current !== null) {
+      window.clearInterval(intervalRef.current);
+    }
     setIsRunning(true);
     setStep(1);
 
     let current = 1;
-    const interval = setInterval(() => {
+    intervalRef.current = window.setInterval(() => {
       current += 1;
       if (current < steps.length) {
         setStep(current);
       } else {
-        clearInterval(interval);
+        if (intervalRef.current !== null) {
+          window.clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
         setIsRunning(false);
       }
-    }, 1200);
+    }, 1000);
   };
 
   const currentStep = steps[step];
 
   return (
-    <div className="bg-slate-950 text-slate-100 rounded-2xl p-5 border border-slate-800 font-mono text-xs shadow-inner">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-        <div className="flex items-center gap-2">
-          <Terminal className="w-4 h-4 text-blue-400" />
+    <div className="bg-slate-950 text-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-800 font-mono text-xs shadow-inner">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Terminal className="w-4 h-4 text-blue-400 shrink-0" />
           <span className="font-bold text-slate-200">Self-Healing Execution Agent</span>
         </div>
         <button
+          type="button"
           onClick={handleRunSimulation}
           disabled={isRunning}
-          className="flex items-center gap-1.5 px-3 py-1 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-sans text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-sans text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isRunning ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isRunning ? 'animate-spin' : ''}`} />
           {isRunning ? 'Healing...' : 'Simulate Repair'}
         </button>
       </div>
@@ -186,10 +202,10 @@ export const TestAutomationSimulator: React.FC = () => {
             {currentStep.label}
           </span>
         </div>
-        <p className="text-[11px] text-slate-400 pl-6 leading-relaxed font-sans">{currentStep.text}</p>
+        <p className="text-xs text-slate-400 pl-6 leading-relaxed font-sans">{currentStep.text}</p>
       </div>
 
-      {/* Amicro AI Reasoning Trace for Self-Healing Loop */}
+      {/* AI Reasoning Trace for Self-Healing Loop */}
       <AiReasoningTrace
         defaultOpen={step >= 4}
         totalTime="425ms"
@@ -204,76 +220,75 @@ export const TestAutomationSimulator: React.FC = () => {
   );
 };
 
-// Simulator 2: Multi-Tenant Config Inheritance Simulator
-export const MultiTenantInheritanceSimulator: React.FC = () => {
-  const [selectedScope, setSelectedScope] = useState<'institute' | 'division' | 'section'>('section');
+// Simulator 2: Multi-Tenant Clinical OCR & Grounded RAG Simulator
+export const ClinicalRagSimulator: React.FC = () => {
+  const [selectedTenant, setSelectedTenant] = useState<'apollo' | 'kauvery'>('apollo');
 
-  const configs = {
-    institute: {
-      name: 'Global Institute Default',
-      mfaRequired: true,
-      gradingScale: '10-Point GPA',
-      passPercentage: '40%',
-      admissionsAI: 'Enabled',
+  const tenants = {
+    apollo: {
+      hospital: 'Apollo Diagnostics (Schema: tenant_apollo)',
+      ocrEngine: 'Azure AI (96.4% conf.) -> Normalized',
+      biomarker: 'HbA1c: 7.4% (Prev: 6.8% • +0.6% 6-mo trend)',
+      summary: 'Elevated glycemic drift across 3 lab visits; cite Lab #402 (12 Jun 2026).',
+      cacheState: 'Semantic Cache HIT (18ms)',
     },
-    division: {
-      name: 'Engineering Division Override',
-      mfaRequired: true,
-      gradingScale: '10-Point GPA (Inherited)',
-      passPercentage: '50% (Division Override)',
-      admissionsAI: 'Enabled (Inherited)',
-    },
-    section: {
-      name: 'Computer Science Section A Custom',
-      mfaRequired: true,
-      gradingScale: '10-Point GPA (Inherited)',
-      passPercentage: '50% (Inherited)',
-      admissionsAI: 'Strict Auto-Triage (Section Customization)',
+    kauvery: {
+      hospital: 'Kauvery Specialty Care (Schema: tenant_kauvery)',
+      ocrEngine: 'Azure AI (81% conf.) -> PaddleOCR Fallback (99.2%)',
+      biomarker: 'LDL Cholesterol: 142 mg/dL (Ref < 100 mg/dL)',
+      summary: 'Scanned lipid panel restored via bounding-box parser; cite Lab #819 (02 Jul 2026).',
+      cacheState: 'Invalidated on New Lab -> Re-indexed',
     },
   };
 
-  const activeConfig = configs[selectedScope];
+  const active = tenants[selectedTenant];
 
   return (
-    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-xs text-slate-800">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
-        <span className="font-bold text-slate-900 flex items-center gap-1.5">
-          <Layers className="w-4 h-4 text-blue-600" /> Dynamic Inheritance Inspector
+    <div className="bg-slate-950 text-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-800 text-xs font-mono shadow-inner space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <span className="font-bold text-slate-200 flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          Multi-Tenant Clinical OCR & RAG Inspector
         </span>
-        <span className="text-[10px] text-blue-600 bg-blue-100 font-semibold px-2 py-0.5 rounded-full">
-          Hierarchical Precedence
+        <span className="text-xs text-emerald-300 bg-emerald-950/80 border border-emerald-800/60 font-semibold px-2.5 py-1 rounded-full self-start sm:self-auto whitespace-nowrap">
+          Schema-per-Tenant Isolated
         </span>
       </div>
 
-      {/* Scope Selector Nodes */}
-      <div className="flex items-center justify-between gap-1 mb-4">
-        {(['institute', 'division', 'section'] as const).map((scope) => (
+      {/* Tenant Switcher */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {(['apollo', 'kauvery'] as const).map((key) => (
           <button
-            key={scope}
-            onClick={() => setSelectedScope(scope)}
-            className={`flex-1 py-1.5 px-2 text-center rounded-xl font-medium capitalize transition-all cursor-pointer ${
-              selectedScope === scope
-                ? 'bg-blue-600 text-white font-bold shadow-xs'
-                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+            key={key}
+            type="button"
+            onClick={() => setSelectedTenant(key)}
+            className={`min-h-[44px] py-2 px-3 text-left rounded-xl font-sans text-xs font-semibold transition-all cursor-pointer border ${
+              selectedTenant === key
+                ? 'bg-blue-600 text-white border-blue-500 shadow-xs'
+                : 'bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800'
             }`}
           >
-            {scope}
+            {tenants[key].hospital}
           </button>
         ))}
       </div>
 
-      {/* Active Config Cascade */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-200/90 space-y-2">
-        <div className="font-bold text-slate-900 text-sm">{activeConfig.name}</div>
-        <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
-          <div className="p-2 bg-slate-50 rounded-lg border border-slate-100">
-            <span className="text-slate-500 block">Passing Criteria:</span>
-            <span className="font-semibold text-slate-800">{activeConfig.passPercentage}</span>
+      {/* Active Tenant Extraction & RAG Output */}
+      <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3 font-sans">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+            <span className="text-slate-400 block mb-1">Hybrid OCR Route</span>
+            <span className="font-semibold text-blue-300">{active.ocrEngine}</span>
           </div>
-          <div className="p-2 bg-slate-50 rounded-lg border border-slate-100">
-            <span className="text-slate-500 block">AI Admission Workflow:</span>
-            <span className="font-semibold text-blue-600">{activeConfig.admissionsAI}</span>
+          <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+            <span className="text-slate-400 block mb-1">Vector Cache Status</span>
+            <span className="font-semibold text-emerald-400">{active.cacheState}</span>
           </div>
+        </div>
+
+        <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5">
+          <div className="font-bold text-slate-200">{active.biomarker}</div>
+          <p className="text-xs text-slate-300 leading-relaxed">{active.summary}</p>
         </div>
       </div>
     </div>
@@ -285,6 +300,16 @@ export const VideoAtlasSimulator: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'rag' | 'ebook'>('rag');
   const [isProcessing, setIsProcessing] = useState(false);
   const [pipelineStep, setPipelineStep] = useState(0);
+  const [isClipPlaying, setIsClipPlaying] = useState(false);
+  const intervalRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current !== null) {
+        window.clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
 
   const pipelineStages = [
     { label: 'INGESTION', desc: 'yt-dlp streaming audio & video metadata...' },
@@ -296,57 +321,66 @@ export const VideoAtlasSimulator: React.FC = () => {
 
   const handleSimulate = () => {
     if (isProcessing) return;
+    if (intervalRef.current !== null) {
+      window.clearInterval(intervalRef.current);
+    }
     setIsProcessing(true);
     setPipelineStep(1);
 
     let current = 1;
-    const interval = setInterval(() => {
+    intervalRef.current = window.setInterval(() => {
       current += 1;
       if (current < pipelineStages.length) {
         setPipelineStep(current);
       } else {
-        clearInterval(interval);
+        if (intervalRef.current !== null) {
+          window.clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
         setIsProcessing(false);
       }
     }, 900);
   };
 
   return (
-    <div className="bg-slate-950 text-slate-100 rounded-2xl p-5 border border-slate-800 font-mono text-xs shadow-inner">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-        <div className="flex items-center gap-2">
-          <Video className="w-4 h-4 text-blue-400" />
+    <div className="bg-slate-950 text-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-800 font-mono text-xs shadow-inner">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Video className="w-4 h-4 text-blue-400 shrink-0" />
           <span className="font-bold text-slate-200">VideoAtlas Multimodal Intelligence Engine</span>
         </div>
         <button
+          type="button"
           onClick={handleSimulate}
           disabled={isProcessing}
-          className="flex items-center gap-1.5 px-3 py-1 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-sans text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-sans text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
           {isProcessing ? 'Processing Video...' : 'Simulate Pipeline'}
         </button>
       </div>
 
       {/* Simulator Mode Tabs */}
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4">
         <button
+          type="button"
           onClick={() => setActiveTab('rag')}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+          className={`min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors text-left ${
             activeTab === 'rag' ? 'bg-blue-600/30 text-blue-300 border border-blue-500/40' : 'bg-slate-900 text-slate-400 hover:bg-slate-800'
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5" />
-          Grounded RAG & Timestamp Citations
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <span>Grounded RAG & Timestamp Citations</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('ebook')}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+          className={`min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors text-left ${
             activeTab === 'ebook' ? 'bg-blue-600/30 text-blue-300 border border-blue-500/40' : 'bg-slate-900 text-slate-400 hover:bg-slate-800'
           }`}
         >
-          <BookOpen className="w-3.5 h-3.5" />
-          Video-to-Book Publishing Engine
+          <BookOpen className="w-3.5 h-3.5 shrink-0" />
+          <span>Video-to-Book Publishing Engine</span>
         </button>
       </div>
 
@@ -354,42 +388,58 @@ export const VideoAtlasSimulator: React.FC = () => {
       {isProcessing && (
         <div className="mb-4 p-3 bg-slate-900 rounded-xl border border-slate-800">
           <div className="flex items-center gap-2 text-blue-400 font-bold mb-1">
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping shrink-0" />
             <span>STAGE 0{pipelineStep + 1}: {pipelineStages[pipelineStep]?.label}</span>
           </div>
-          <p className="text-[11px] text-slate-400 pl-4 font-sans">{pipelineStages[pipelineStep]?.desc}</p>
+          <p className="text-xs text-slate-400 pl-4 font-sans">{pipelineStages[pipelineStep]?.desc}</p>
         </div>
       )}
 
       {/* Tab 1: Grounded RAG Query Preview */}
       {activeTab === 'rag' && (
-        <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3 font-sans">
-          <div className="flex items-start gap-2 text-xs">
-            <span className="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono font-bold">USER QUERY:</span>
+        <div className="bg-slate-900 p-3.5 sm:p-4 rounded-xl border border-slate-800 space-y-3 font-sans">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+            <span className="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono font-bold whitespace-nowrap shrink-0 self-start sm:self-auto">
+              USER QUERY:
+            </span>
             <span className="text-slate-200">"How does HNSW vector indexing accelerate query retrieval in pgvector?"</span>
           </div>
 
-          <div className="bg-slate-950 p-3.5 rounded-lg border border-slate-800/80 space-y-2">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-emerald-400 font-bold flex items-center gap-1 font-mono">
-                <CheckCircle2 className="w-3.5 h-3.5" /> GROUNDED RAG ANSWER
+          <div className="bg-slate-950 p-3.5 rounded-lg border border-slate-800/80 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-emerald-400 font-bold flex items-center gap-1.5 font-mono whitespace-nowrap">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> GROUNDED RAG ANSWER
               </span>
-              <span className="text-slate-500 font-mono text-[10px]">Latency: 38ms • pgvector HNSW</span>
+              <span className="text-slate-400 font-mono text-xs whitespace-nowrap">Latency: 38ms • pgvector HNSW</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
               HNSW (Hierarchical Navigable Small World) structures vectors into multi-layer proximity graphs. Instead of brute-force sequential scanning across 1536 dimensions, search starts at the sparsest top layer and zooms in, achieving logarithmic time complexity during nearest neighbor search.
             </p>
-            {/* Clickable Grounded Timestamp Citation */}
-            <div className="flex items-center gap-2 pt-1 border-t border-slate-800/60 font-mono text-[11px]">
-              <span className="text-slate-500">Cited Video Segment:</span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-600/20 text-blue-300 border border-blue-500/30 cursor-pointer hover:bg-blue-600/40 transition-colors">
-                <Clock className="w-3 h-3 text-blue-400" /> 04:22 - 04:58
-                <Play className="w-2.5 h-2.5 ml-0.5 fill-current" />
+            {/* Interactive Grounded Timestamp Citation */}
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/60 font-mono text-xs">
+              <span className="text-slate-400">Cited Video Segment:</span>
+              <button
+                type="button"
+                onClick={() => setIsClipPlaying((prev) => !prev)}
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/20 text-blue-300 border border-blue-500/30 cursor-pointer hover:bg-blue-600/40 transition-colors"
+              >
+                <Clock className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <span>04:22 - 04:58</span>
+                <Play className="w-3 h-3 ml-0.5 fill-current shrink-0" />
+              </button>
+              <span className="text-slate-400 text-xs">
+                {isClipPlaying ? 'Previewing cited transcript segment' : '(Click to preview segment)'}
               </span>
-              <span className="text-slate-500 text-[10px]">(Jump directly to playback)</span>
             </div>
 
-            {/* Amicro AI Reasoning Trace Accordion */}
+            {isClipPlaying && (
+              <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-800/60 text-xs text-blue-100 font-sans">
+                <span className="font-mono font-bold text-blue-300 block mb-1">[04:22 - 04:58] Transcript Sync:</span>
+                "...at the upper HNSW layers, long-range edges skip thousands of chunks in one hop before descending into dense neighborhoods for exact cosine recall."
+              </div>
+            )}
+
+            {/* AI Reasoning Trace Accordion */}
             <AiReasoningTrace
               defaultOpen={true}
               totalTime="352ms"
@@ -408,25 +458,25 @@ export const VideoAtlasSimulator: React.FC = () => {
       {/* Tab 2: Video-to-Book Publishing Preview */}
       {activeTab === 'ebook' && (
         <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3 font-sans">
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-200 flex items-center gap-1.5 font-mono">
-              <BookOpen className="w-3.5 h-3.5 text-blue-400" /> Automated Video-to-Book Output
+              <BookOpen className="w-3.5 h-3.5 text-blue-400 shrink-0" /> Automated Video-to-Book Output
             </span>
-            <span className="text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded-full font-mono">
+            <span className="text-xs text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-full font-mono whitespace-nowrap">
               PDF Generated in 7.4s
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
             <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
-              <span className="text-slate-500 block text-[10px]">Multilingual Reshaping:</span>
+              <span className="text-slate-400 block text-xs">Multilingual Reshaping:</span>
               <span className="text-slate-200 font-semibold">Tamil, Hindi & English</span>
             </div>
             <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
-              <span className="text-slate-500 block text-[10px]">Formatting Engine:</span>
+              <span className="text-slate-400 block text-xs">Formatting Engine:</span>
               <span className="text-slate-200 font-semibold">ReportLab + PyMuPDF</span>
             </div>
             <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
-              <span className="text-slate-500 block text-[10px]">Extracted Syntax:</span>
+              <span className="text-slate-400 block text-xs">Extracted Syntax:</span>
               <span className="text-blue-400 font-semibold">Syntax Highlighted Code</span>
             </div>
           </div>

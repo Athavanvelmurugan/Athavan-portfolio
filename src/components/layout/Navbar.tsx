@@ -68,14 +68,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
+  const handleLogoOrHomeClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setActiveSection(id);
+    if (id === 'hero') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.history.replaceState(null, '', '#hero');
+    }
+  };
+
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+    <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs py-3.5'
+          ? 'bg-white/95 border-b border-slate-200/80 shadow-xs py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
@@ -84,6 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           {/* Logo */}
           <a
             href="#hero"
+            onClick={(e) => handleLogoOrHomeClick(e, 'hero')}
             className="min-h-[44px] flex items-center gap-2.5 group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -100,14 +107,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           </a>
 
           {/* Desktop Nav Links with Scrolltide Gliding Active Pill */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/80 backdrop-blur-md shadow-inner">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-full border border-slate-200/80 shadow-inner">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={() => setActiveSection(link.id)}
+                  onClick={(e) => handleLogoOrHomeClick(e, link.id)}
                   className={`relative min-h-[44px] lg:min-h-0 inline-flex items-center px-4 py-2 rounded-full text-xs font-medium transition-colors duration-200 select-none ${
                     isActive
                       ? 'text-blue-600 font-bold'
@@ -177,8 +184,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={() => {
-                    setActiveSection(link.id);
+                  onClick={(e) => {
+                    handleLogoOrHomeClick(e, link.id);
                     setMobileMenuOpen(false);
                   }}
                   className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
@@ -208,6 +215,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };

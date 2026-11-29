@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { Project } from '../../types';
 import { Modal } from '../ui/Modal';
 import { Badge } from '../ui/Badge';
-import { TestAutomationSimulator, MultiTenantInheritanceSimulator, VideoAtlasSimulator } from './LiveSimulators';
+import { TestAutomationSimulator, ClinicalRagSimulator, VideoAtlasSimulator } from './LiveSimulators';
 import { Cpu, CheckCircle2 } from 'lucide-react';
 
 interface ProjectCaseStudyModalProps {
@@ -12,17 +12,10 @@ interface ProjectCaseStudyModalProps {
 }
 
 export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
-  project: incomingProject,
+  project,
   isOpen,
   onClose,
 }) => {
-  // Retain the last selected project so AnimatePresence can run its exit animation after incomingProject clears
-  const [cachedProject, setCachedProject] = useState<Project | null>(incomingProject);
-  if (incomingProject && incomingProject.id !== cachedProject?.id) {
-    setCachedProject(incomingProject);
-  }
-
-  const project = incomingProject || cachedProject;
   if (!project) return null;
 
   return (
@@ -64,7 +57,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* 1. THE PROBLEM */}
         <div className="space-y-4">
           <h3 className="text-xs font-bold tracking-wider text-blue-600 uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
             01. The Problem
           </h3>
           <h4 className="text-xl font-bold text-slate-900">Domain Bottlenecks & Architectural Gaps</h4>
@@ -76,11 +69,11 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* 2. SYSTEM ARCHITECTURE & INTERACTIVE VISUALIZATION */}
         <div className="space-y-6">
           <h3 className="text-xs font-bold tracking-wider text-blue-600 uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
             02. System Architecture & Topology
           </h3>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
             <p className="text-sm text-slate-700 leading-relaxed">
               {project.systemArchitectureDoc}
             </p>
@@ -95,9 +88,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                     className="p-4 bg-slate-50 border border-slate-200 rounded-xl relative hover:border-blue-300 transition-colors"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono text-slate-400 font-semibold">0{idx + 1}</span>
+                      <span className="text-xs font-mono text-slate-400 font-semibold">0{idx + 1}</span>
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-full capitalize ${
                           node.type === 'ai'
                             ? 'bg-blue-100 text-blue-700'
                             : node.type === 'engine'
@@ -115,7 +108,6 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               </div>
             </div>
 
-            {/* Live Interactive Simulator Component */}
             {project.liveSimType === 'test-auto' && (
               <div className="pt-4">
                 <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Live Interactive Repair Agent Simulation</h5>
@@ -130,10 +122,10 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               </div>
             )}
 
-            {project.liveSimType === 'erp' && (
+            {project.liveSimType === 'health' && (
               <div className="pt-4">
-                <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Live Interactive Hierarchy Scope Simulator</h5>
-                <MultiTenantInheritanceSimulator />
+                <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Live Interactive Multi-Tenant Clinical OCR & RAG Simulator</h5>
+                <ClinicalRagSimulator />
               </div>
             )}
           </div>
@@ -142,7 +134,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* 3. MY ENGINEERING APPROACH */}
         <div className="space-y-4">
           <h3 className="text-xs font-bold tracking-wider text-blue-600 uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
             03. My Engineering Approach
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -160,14 +152,14 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* 4. TECHNICAL CHALLENGES & SOLUTIONS */}
         <div className="space-y-4">
           <h3 className="text-xs font-bold tracking-wider text-blue-600 uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
             04. Technical Challenges & Solutions
           </h3>
           <div className="space-y-4">
             {project.technicalChallenges.map((tc, idx) => (
-              <div key={idx} className="p-6 bg-slate-50 border border-slate-200/90 rounded-2xl space-y-3">
-                <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <span className="px-2 py-0.5 bg-rose-100 text-rose-700 text-xs rounded-md">Challenge {idx + 1}</span>
+              <div key={idx} className="p-5 sm:p-6 bg-slate-50 border border-slate-200/90 rounded-2xl space-y-3">
+                <div className="flex flex-wrap items-center gap-2 font-bold text-slate-900 text-sm">
+                  <span className="px-2 py-0.5 bg-rose-100 text-rose-700 text-xs rounded-md shrink-0">Challenge {idx + 1}</span>
                   <span>{tc.challenge}</span>
                 </div>
                 <div className="flex items-start gap-2 text-xs text-slate-700 bg-white p-4 rounded-xl border border-slate-200/80 leading-relaxed">
@@ -185,12 +177,12 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* 5. KEY ENGINEERING DECISIONS */}
         <div className="space-y-4">
           <h3 className="text-xs font-bold tracking-wider text-blue-600 uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
             05. Key Engineering Trade-off Decisions
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {project.keyDecisions.map((kd, idx) => (
-              <div key={idx} className="p-6 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-xs">
+              <div key={idx} className="p-5 sm:p-6 bg-white border border-slate-200 rounded-2xl space-y-3 shadow-xs">
                 <h4 className="font-bold text-slate-900 text-base">{kd.title}</h4>
                 <div className="text-xs space-y-2">
                   <p><span className="font-semibold text-slate-500">Context:</span> {kd.context}</p>
@@ -205,13 +197,13 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* 6. IMPACT & METRICS */}
         <div className="space-y-4 pt-4 border-t border-slate-200">
           <h3 className="text-xs font-bold tracking-wider text-blue-600 uppercase flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
             06. Measured Engineering Impact
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {project.impactMetrics.map((m, idx) => (
-              <div key={idx} className="p-5 bg-blue-50/50 border border-blue-100 rounded-2xl text-center">
-                <span className="text-3xl font-extrabold text-blue-600 tracking-tight">{m.value}</span>
+              <div key={idx} className="p-4 sm:p-5 bg-blue-50/50 border border-blue-100 rounded-2xl text-center">
+                <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">{m.value}</span>
                 <p className="text-xs font-medium text-slate-600 mt-1">{m.label}</p>
               </div>
             ))}
