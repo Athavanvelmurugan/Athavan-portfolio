@@ -197,7 +197,10 @@ export const ContactSection: React.FC = () => {
                 type="text"
                 required
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e) => {
+                  if (formError) setFormError('');
+                  setFormData({ ...formData, name: e.target.value });
+                }}
                 placeholder="e.g. Sarah Jenkins"
                 className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
               />
@@ -210,7 +213,10 @@ export const ContactSection: React.FC = () => {
                 type="email"
                 required
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e) => {
+                  if (formError) setFormError('');
+                  setFormData({ ...formData, email: e.target.value });
+                }}
                 placeholder="e.g. sarah@techcorp.com"
                 className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
               />
@@ -223,7 +229,10 @@ export const ContactSection: React.FC = () => {
                 required
                 rows={4}
                 value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                onChange={(e) => {
+                  if (formError) setFormError('');
+                  setFormData({ ...formData, message: e.target.value });
+                }}
                 placeholder="Share details about your system requirements, team role, or collaboration idea..."
                 className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
               />

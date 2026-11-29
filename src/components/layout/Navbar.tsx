@@ -94,10 +94,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-150 ${
+        isScrolled || mobileMenuOpen
           ? 'bg-white border-b border-slate-200/80 shadow-xs py-3.5'
-          : 'bg-transparent py-5'
+          : 'bg-white/90 py-4 sm:py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -191,8 +191,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 mt-3 shadow-lg"
+            transition={{ duration: 0.2 }}
+            className="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 mt-3 shadow-lg max-h-[calc(100vh-5rem)] overflow-y-auto"
           >
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (

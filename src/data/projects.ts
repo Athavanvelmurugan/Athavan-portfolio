@@ -51,7 +51,7 @@ export const FEATURED_PROJECTS: Project[] = [
     engineeringApproach: [
       'Engineered a multi-pass hybrid OCR fallback strategy: Primary extraction via Azure AI Document Intelligence, secondary layout restoration using PaddleOCR, and text slicing with PyMuPDF.',
       'Designed strict schema isolation for multi-tenancy using PostgreSQL schema-per-tenant, preventing cross-hospital data leakage at the database session level.',
-      'Implemented vector embedding semantic caching with redis invalidation triggers whenever new patient diagnostic labs are verified.',
+      'Implemented vector embedding semantic caching with Redis invalidation triggers whenever new patient diagnostic labs are verified.',
       'Developed real-time lab result delivery and appointment triage notifications via Twilio WhatsApp API and asynchronous WebSockets.',
     ],
     technicalChallenges: [

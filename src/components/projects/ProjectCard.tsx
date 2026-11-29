@@ -80,13 +80,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
       <div className="relative z-10">
         {/* Header Category & Badge */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 lg:min-h-[52px] lg:content-start">
+        <div className="flex flex-col items-start gap-2 mb-4">
+          <span className="text-xs font-mono text-slate-500 font-medium whitespace-nowrap">
+            Production System
+          </span>
           <Badge variant="blue" size="sm" dot>
             {project.category}
           </Badge>
-          <span className="text-xs font-mono text-slate-500 font-medium whitespace-nowrap shrink-0">
-            Production System
-          </span>
         </div>
 
         {/* Project Title */}

@@ -23,7 +23,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       'Architect and ship production full-stack AI services. Pair FastAPI backends and React frontends with LLM pipelines.',
       'Design PostgreSQL schemas and pgvector HNSW indexes. Enforce strict tenant isolation across healthcare and knowledge apps.',
       'Build multimodal ingestion pipelines. Combine Whisper ASR transcription with async Celery and Redis task queues.',
-      'Implement grounded RAG with semantic vector caching on Azure OpenAI and AWS Bedrock for accurate citations.',
+      'Implement grounded RAG on Azure OpenAI and AWS Bedrock. Add semantic caching for exact citations.',
       'Establish automated QA infrastructure using Playwright and Tree-sitter AST analysis for continuous verification.',
     ],
     technologies: [

@@ -301,6 +301,7 @@ export const VideoAtlasSimulator: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'rag' | 'ebook'>('rag');
   const [isProcessing, setIsProcessing] = useState(false);
   const [pipelineStep, setPipelineStep] = useState(0);
+  const [hasCompletedRun, setHasCompletedRun] = useState(false);
   const [isClipPlaying, setIsClipPlaying] = useState(false);
   const intervalRef = useRef<number | null>(null);
 
@@ -326,9 +327,10 @@ export const VideoAtlasSimulator: React.FC = () => {
       window.clearInterval(intervalRef.current);
     }
     setIsProcessing(true);
-    setPipelineStep(1);
+    setHasCompletedRun(false);
+    setPipelineStep(0);
 
-    let current = 1;
+    let current = 0;
     intervalRef.current = window.setInterval(() => {
       current += 1;
       if (current < pipelineStages.length) {
@@ -339,8 +341,9 @@ export const VideoAtlasSimulator: React.FC = () => {
           intervalRef.current = null;
         }
         setIsProcessing(false);
+        setHasCompletedRun(true);
       }
-    }, 900);
+    }, 850);
   };
 
   return (
@@ -386,13 +389,26 @@ export const VideoAtlasSimulator: React.FC = () => {
       </div>
 
       {/* Live Pipeline State Bar */}
-      {isProcessing && (
+      {(isProcessing || hasCompletedRun) && (
         <div className="mb-4 p-3 bg-slate-900 rounded-xl border border-slate-800">
-          <div className="flex items-center gap-2 text-blue-400 font-bold mb-1">
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping shrink-0" />
-            <span>STAGE 0{pipelineStep + 1}: {pipelineStages[pipelineStep]?.label}</span>
+          <div className="flex items-center gap-2 font-bold mb-1">
+            {isProcessing ? (
+              <>
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping shrink-0" />
+                <span className="text-blue-400">STAGE 0{pipelineStep + 1}: {pipelineStages[pipelineStep]?.label}</span>
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="text-emerald-400">PIPELINE COMPLETE: 5 OF 5 STAGES INDEXED</span>
+              </>
+            )}
           </div>
-          <p className="text-xs text-slate-400 pl-4 font-sans">{pipelineStages[pipelineStep]?.desc}</p>
+          <p className="text-xs text-slate-400 pl-6 font-sans">
+            {isProcessing
+              ? pipelineStages[pipelineStep]?.desc
+              : 'Transcript chunks, pgvector HNSW embeddings, and multilingual e-book chapters are ready across both tabs.'}
+          </p>
         </div>
       )}
 
