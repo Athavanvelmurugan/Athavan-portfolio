@@ -132,15 +132,15 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
                 <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span className="break-all">{PERSONAL_DATA.email}</span>
               </span>
-              <a href={PERSONAL_DATA.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
+              <a href={PERSONAL_DATA.linkedin} target="_blank" rel="noreferrer" className="min-h-[44px] lg:min-h-0 flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
                 <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
                 <span className="break-all">linkedin.com/in/athavan-v</span>
               </a>
-              <a href={PERSONAL_DATA.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
+              <a href={PERSONAL_DATA.github} target="_blank" rel="noreferrer" className="min-h-[44px] lg:min-h-0 flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
                 <GithubIcon className="w-3.5 h-3.5 shrink-0" />
                 <span className="break-all">github.com/Athavanvelmurugan</span>
               </a>
-              <a href={PERSONAL_DATA.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
+              <a href={PERSONAL_DATA.portfolioUrl} target="_blank" rel="noreferrer" className="min-h-[44px] lg:min-h-0 flex items-center gap-1.5 text-blue-600 hover:underline min-w-0">
                 <Globe className="w-3.5 h-3.5 shrink-0" />
                 <span className="break-all">athavan-portfolio.vercel.app</span>
               </a>
