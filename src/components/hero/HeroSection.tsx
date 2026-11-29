@@ -4,8 +4,7 @@ import { Button } from '../ui/Button';
 import { LiquidGlassButton } from '../ui/LiquidGlassButton';
 import { Badge } from '../ui/Badge';
 import { RotatingKeyword } from './RotatingKeyword';
-import { HeroArchitecture } from './HeroArchitecture';
-import { PERSONAL_DATA } from '../../data/personal';
+import { PERSONAL_DATA, ENGINEERING_METRICS } from '../../data/personal';
 import { FileText, MapPin } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -34,19 +33,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <section id="hero" className="relative min-h-0 lg:min-h-[90vh] flex items-center pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-14 lg:pb-16 overflow-hidden bg-white">
+    <section id="hero" className="relative min-h-0 lg:min-h-[85vh] flex items-center pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 overflow-hidden bg-white">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-blue-100/40 to-slate-100/40 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="max-w-3xl">
           
-          {/* Left Column - Headline & Bio */}
+          {/* Main Column - Headline & Bio */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 flex flex-col items-start text-left"
+            className="flex flex-col items-start text-left"
           >
             {/* Step 1: Label */}
             <motion.div variants={itemVariants} className="flex items-center gap-2 mb-4">
@@ -90,7 +89,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               variants={itemVariants}
               className="flex flex-wrap items-center gap-4 mt-8"
             >
-              <a href="#systems">
+              <a href="#projects">
                 <LiquidGlassButton size="lg">
                   Explore My Work
                 </LiquidGlassButton>
@@ -105,30 +104,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               </Button>
             </motion.div>
 
-            {/* Quick Metrics Badges */}
+            {/* Quick Metrics Badges - 2 Honest, Verified Proof Points */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-100 w-full"
+              className="grid grid-cols-2 gap-6 sm:gap-8 mt-10 pt-8 border-t border-slate-100 w-full max-w-md"
             >
-              <div>
-                <span className="text-2xl font-bold text-slate-900 tracking-tight">300+</span>
-                <p className="text-xs font-medium text-slate-500 mt-0.5">DSA Problems Solved</p>
-              </div>
-              <div>
-                <span className="text-2xl font-bold text-blue-600 tracking-tight">RAG & LLM</span>
-                <p className="text-xs font-medium text-slate-500 mt-0.5">Azure AI & Bedrock</p>
-              </div>
-              <div className="col-span-2 sm:col-span-1">
-                <span className="text-2xl font-bold text-slate-900 tracking-tight">3+ Live</span>
-                <p className="text-xs font-medium text-slate-500 mt-0.5">Enterprise AI Systems</p>
-              </div>
+              {ENGINEERING_METRICS.slice(0, 2).map((metric, idx) => (
+                <div key={idx}>
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    {metric.value}
+                  </span>
+                  <p className="text-xs font-semibold text-slate-600 mt-0.5">
+                    {metric.label}
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
+                    {metric.sublabel}
+                  </p>
+                </div>
+              ))}
             </motion.div>
           </motion.div>
-
-          {/* Right Column - Architecture Visualization (Visible on desktop/laptop, hidden on mobile to prioritize instant project visibility) */}
-          <div className="hidden lg:flex lg:col-span-5 w-full justify-center">
-            <HeroArchitecture />
-          </div>
 
         </div>
       </div>

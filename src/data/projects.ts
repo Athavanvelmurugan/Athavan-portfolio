@@ -198,7 +198,7 @@ export const FEATURED_PROJECTS: Project[] = [
       '11-stage AI ingestion pipeline with yt-dlp, Whisper ASR, and semantic chunking',
       'Grounded RAG chatbot with multi-turn memory and real-time timestamp citations linked to video playback',
       'Video-to-Book publishing engine using ReportLab, PyMuPDF & PIL with multilingual support (Tamil, Hindi, English)',
-      'Sub-second semantic search over 1536d vector embeddings using PostgreSQL pgvector with HNSW indexing',
+      '< 45ms semantic search over 1536d vector embeddings using PostgreSQL pgvector with HNSW indexing',
       'Synchronized 3-column Next.js 14 workspace with SSE streaming and code block extraction',
     ],
     architectureFlow: {

@@ -40,7 +40,7 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
             Featured Projects & Systems
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            A selection of production-grade AI applications, autonomous testing platforms, and multimodal backends. Select any system card below to expand its full engineering case study, interactive topology diagram, and architectural trade-off decisions.
+            Production AI systems built end-to-end — spanning multimodal video intelligence, clinical RAG pipelines, and autonomous agent test runners.
           </p>
         </div>
 

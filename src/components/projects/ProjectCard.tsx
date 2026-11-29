@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import type { Project } from '../../types';
 import { Badge } from '../ui/Badge';
-import { ArrowRight, Activity } from 'lucide-react';
+import { ArrowRight, Activity, Sparkles } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
@@ -136,7 +136,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
       {/* Footer Explore Button with Spring Physics */}
       <div className="relative z-10 mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-blue-600 group-hover:text-blue-700">
-        <span>Explore Case Study & Architecture</span>
+        <span className="flex items-center gap-1.5 font-bold">
+          <Sparkles className="w-4 h-4 text-blue-500" /> View Case Study & Ask AI
+        </span>
         <motion.span
           className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white transition-colors"
           whileHover={{ x: 4 }}

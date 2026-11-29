@@ -1,5 +1,81 @@
 import type { TechItem } from '../types';
 
+export interface TechCategoryGroup {
+  id: string;
+  title: string;
+  iconName: 'Brain' | 'Server' | 'Database' | 'Terminal';
+  description: string;
+  skills: string[];
+}
+
+export const TECH_STACK_GROUPS: TechCategoryGroup[] = [
+  {
+    id: 'ai-multimodal',
+    title: 'AI, LLMs & Multimodal Systems',
+    iconName: 'Brain',
+    description: 'Foundation models, RAG pipelines, autonomous agents, and vector similarity search',
+    skills: [
+      'Python',
+      'FastAPI',
+      'Azure OpenAI',
+      'AWS Bedrock',
+      'LangChain',
+      'LlamaIndex',
+      'pgvector (HNSW)',
+      'FAISS',
+      'Whisper ASR',
+      'Prompt Engineering',
+    ],
+  },
+  {
+    id: 'backend-systems',
+    title: 'Backend & Distributed Systems',
+    iconName: 'Server',
+    description: 'High-throughput microservices, real-time messaging, and asynchronous background queues',
+    skills: [
+      'Java',
+      'Spring Boot',
+      'Node.js',
+      'RESTful APIs',
+      'WebSockets',
+      'Server-Sent Events (SSE)',
+      'Celery',
+      'Redis',
+      'Microservices',
+    ],
+  },
+  {
+    id: 'data-cloud',
+    title: 'Data Architecture & Cloud',
+    iconName: 'Database',
+    description: 'Relational data modeling, multi-tenant schema isolation, and containerized deployment',
+    skills: [
+      'PostgreSQL',
+      'Multi-Tenant Schemas',
+      'Supabase',
+      'SQLAlchemy & Hibernate',
+      'Docker',
+      'AWS (S3 / EC2)',
+      'Azure Cloud',
+    ],
+  },
+  {
+    id: 'tooling-engineering',
+    title: 'Testing, Automation & Tooling',
+    iconName: 'Terminal',
+    description: 'Automated test runners, AST code parsing, and continuous integration workflows',
+    skills: [
+      'Git & GitHub',
+      'Playwright',
+      'PyTest & JUnit',
+      'Tree-sitter (AST)',
+      'Linux / Bash',
+      'CI/CD Workflows',
+      'TypeScript',
+    ],
+  },
+];
+
 export const TECH_CATEGORIES = [
   'AI & LLM',
   'AI Architecture',

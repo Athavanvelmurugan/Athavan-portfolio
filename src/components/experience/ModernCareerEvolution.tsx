@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CAREER_EVOLUTION, WORK_EXPERIENCE } from '../../data/experience';
+import { WORK_EXPERIENCE } from '../../data/experience';
 import { Badge } from '../ui/Badge';
 import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-react';
 
@@ -16,7 +16,7 @@ export const ModernCareerEvolution: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-12 lg:mb-16">
+        <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10">
           <span className="text-xs font-bold tracking-wider text-blue-600 uppercase mb-2">
             Career Evolution
           </span>
@@ -24,30 +24,8 @@ export const ModernCareerEvolution: React.FC = () => {
             Engineering Journey & Roles
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            From enterprise Java Spring Boot backend microservices to high-concurrency Python FastAPI services and autonomous RAG AI platforms.
+            From enterprise Java Spring Boot backend microservices to high-throughput Python FastAPI services and autonomous RAG AI platforms.
           </p>
-        </div>
-
-        {/* Visual Story Evolution Marquee / Stepper */}
-        <div className="mb-8 sm:mb-12 lg:mb-16 bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8">
-          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 sm:mb-6">
-            Technical Focus Progression
-          </h3>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-            {CAREER_EVOLUTION.map((item, idx) => (
-              <div key={item.step} className="p-4 bg-white border border-slate-200/90 rounded-2xl relative shadow-2xs hover:border-blue-300 transition-colors">
-                <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-400">
-                  <span>STEP {item.step}</span>
-                  {idx === CAREER_EVOLUTION.length - 1 && (
-                    <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                  )}
-                </div>
-                <h4 className="font-extrabold text-slate-900 text-xs sm:text-sm mt-2">{item.title}</h4>
-                <p className="text-[10px] text-slate-500 mt-1 leading-tight">{item.focus}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Roles Experience List */}

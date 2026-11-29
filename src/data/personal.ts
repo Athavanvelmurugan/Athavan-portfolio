@@ -59,21 +59,9 @@ export const ENGINEERING_METRICS: MetricItem[] = [
     description: 'Demonstrated algorithmic rigor, data structures expertise, and optimal spatial & temporal complexity analysis.',
   },
   {
-    value: 'AI',
-    label: 'LLM & RAG Systems',
-    sublabel: 'Azure OpenAI & AWS Bedrock',
-    description: 'Architected vector search, context retrieval, GraphRAG knowledge graphs, and hybrid OCR extraction workflows.',
-  },
-  {
-    value: '3+',
-    label: 'Major Production Systems',
-    sublabel: 'Video AI, Healthcare, Self-Healing QA',
+    value: '3',
+    label: 'AI Systems Shipped End-to-End',
+    sublabel: 'Video AI, Clinical RAG, Autonomous QA',
     description: 'Production AI systems shipped with multimodal pipelines, RAG with pgvector HNSW search, and GraphRAG self-healing loops.',
-  },
-  {
-    value: 'Backend',
-    label: 'FastAPI + Spring Boot',
-    sublabel: 'Python & Java Ecosystem',
-    description: 'High-concurrency microservices, WebSockets, background queue management, and PostgreSQL optimization.',
   },
 ];

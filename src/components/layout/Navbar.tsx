@@ -13,7 +13,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const sections = ['hero', 'projects', 'systems', 'experience', 'about', 'contact'];
+    const sections = ['hero', 'projects', 'skills', 'experience', 'contact'];
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -63,9 +63,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const navLinks = [
     { name: 'Home', href: '#hero', id: 'hero' },
     { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Systems', href: '#systems', id: 'systems' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
-    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Journey', href: '#experience', id: 'experience' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 

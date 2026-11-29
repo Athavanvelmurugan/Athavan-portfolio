@@ -5,10 +5,8 @@ import { HeroSection } from './components/hero/HeroSection';
 import { ExpertiseMarquee } from './components/marquee/ExpertiseMarquee';
 import { FeaturedSystems } from './components/projects/FeaturedSystems';
 import { ProjectCaseStudyModal } from './components/projects/ProjectCaseStudyModal';
-import { HowIBuildSystems } from './components/architecture/HowIBuildSystems';
 import { TechnologyEcosystem } from './components/technology/TechnologyEcosystem';
 import { ModernCareerEvolution } from './components/experience/ModernCareerEvolution';
-import { AboutSystemsThinking } from './components/about/AboutSystemsThinking';
 import { ContactSection } from './components/contact/ContactSection';
 import { Footer } from './components/layout/Footer';
 import { ResumeModal } from './components/resume/ResumeModal';
@@ -22,15 +20,13 @@ export function App() {
       {/* Dynamic Navigation Bar */}
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* Main Content Sections */}
+      {/* Main Content Sections - 5 High-Impact Core Sections */}
       <main>
         <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
         <ExpertiseMarquee />
         <FeaturedSystems onSelectProject={(project) => setSelectedProject(project)} />
-        <HowIBuildSystems />
         <TechnologyEcosystem />
         <ModernCareerEvolution />
-        <AboutSystemsThinking />
         <ContactSection />
       </main>
 

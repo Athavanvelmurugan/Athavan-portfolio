@@ -3,7 +3,7 @@ import { PERSONAL_DATA } from '../../data/personal';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { LinkedinIcon, GithubIcon, WhatsAppIcon } from '../ui/SocialIcons';
-import { Mail, Phone, CheckCircle2, Copy, Check } from 'lucide-react';
+import { Mail, CheckCircle2, Copy, Check } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -87,7 +87,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Quick Contact Info Strip */}
-            <div className="pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono text-slate-400">
+            <div className="pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-400">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-blue-400 shrink-0" />
                 <span className="text-slate-200">{PERSONAL_DATA.email}</span>
@@ -100,9 +100,9 @@ export const ContactSection: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-blue-400 shrink-0" />
-                <span className="text-slate-200">{PERSONAL_DATA.phone}</span>
+              <div className="flex items-center gap-2 text-slate-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Available for AI Engineering opportunities</span>
               </div>
             </div>
           </div>

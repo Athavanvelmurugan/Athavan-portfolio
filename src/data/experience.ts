@@ -29,13 +29,11 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       'Autonomous AI Test Automation & Self-Healing QA Platform',
     ],
     detailedBullets: [
-      'Design, build, and deploy production-grade full-stack applications end-to-end — backend services, React front-ends, and LLM-powered features — across multiple live enterprise products.',
-      'Architected VideoAtlas AI, a multimodal video intelligence platform using FastAPI, PostgreSQL, and pgvector to transform technical YouTube lectures into structured, searchable knowledge and automated Video-to-Book publishing.',
-      'Engineered an automated Video-to-Book publishing engine using ReportLab, PyMuPDF, and PIL, generating publication-grade downloadable e-books with multilingual support (Tamil, Hindi, English).',
-      'Built an interactive grounded RAG chatbot with multi-turn conversation memory, persona modes (Interview Prep, ELI5), and real-time timestamp citations linked to video playback.',
-      'Developed an 11-stage AI ingestion pipeline with yt-dlp, Whisper ASR, semantic chunking, and 1536d embeddings (HNSW indexed) for sub-second semantic retrieval.',
-      'Architected an autonomous test automation platform utilizing FastAPI, AWS Bedrock, GraphRAG, and Playwright for self-healing BDD script generation and automated code repair.',
-      'Engineered a hybrid OCR clinical extraction pipeline (Azure AI Document Intelligence + PaddleOCR + PyMuPDF) and RAG clinical assistant with persistent caching for healthcare SaaS.',
+      'Architect, develop, and ship production full-stack AI services — pairing FastAPI backends and React frontends with foundation model pipelines.',
+      'Design PostgreSQL database schemas, indexing strategies (pgvector HNSW), and tenant data isolation policies across healthcare and knowledge applications.',
+      'Build end-to-end multimodal ingestion pipelines, integrating Whisper ASR speech transcription and asynchronous background queues via Celery and Redis.',
+      'Implement grounded RAG architectures and vector caching layers with Azure OpenAI and AWS Bedrock to achieve low token overhead and high citation precision.',
+      'Establish automated testing and QA infrastructure using Playwright and static code analysis (AST/Tree-sitter) for continuous verification.',
     ],
     technologies: [
       'Python',
