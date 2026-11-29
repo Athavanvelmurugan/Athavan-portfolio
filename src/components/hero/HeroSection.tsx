@@ -117,7 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
                   <p className="text-xs font-semibold text-slate-600 mt-0.5">
                     {metric.label}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
+                  <p className="text-xs text-slate-500 mt-0.5 font-medium">
                     {metric.sublabel}
                   </p>
                 </div>

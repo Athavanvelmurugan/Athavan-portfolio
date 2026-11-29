@@ -5,8 +5,8 @@ export const FEATURED_PROJECTS: Project[] = [
     id: 'remembers-health',
     title: 'Remembers Health Intelligence Platform',
     subtitle: 'Multi-Tenant AI Healthcare SaaS Platform',
-    tagline: 'Transforming unstructured clinical reports into structured structured medical data and predictive AI insights.',
-    shortDescription: 'A multi-tenant AI healthcare SaaS platform designed to transform unstructured clinical information into structured data and actionable intelligence.',
+    tagline: 'Transforming unstructured clinical reports into structured medical data and predictive AI insights.',
+    shortDescription: 'Multi-tenant healthcare SaaS that turns unstructured clinical reports into structured records and actionable AI insights.',
     fullDescription: 'Remembers Health Intelligence Platform is an enterprise-grade medical SaaS backend that automates clinical document extraction, tracks longitudinal patient health metrics, and powers an AI-driven clinical assistant using Azure OpenAI and RAG. Built with strict hospital-level multi-tenancy and data isolation.',
     category: 'Healthcare AI & RAG',
     technologies: [
@@ -90,8 +90,8 @@ export const FEATURED_PROJECTS: Project[] = [
     id: 'autonomous-ai-test-automation',
     title: 'Autonomous AI Test Automation Platform',
     subtitle: 'AI-Powered Self-Healing Software QA & Testing Infrastructure',
-    tagline: 'Analyzing codebases, synthesizing Playwright scripts, and automatically repairing broken test selectors using GraphRAG & Bedrock.',
-    shortDescription: 'An AI-powered software testing platform designed to analyze applications, generate automated tests, investigate failures, and support self-healing automation workflows.',
+    tagline: 'Analyzing codebases, synthesizing Playwright scripts, and repairing broken locators with GraphRAG & Bedrock.',
+    shortDescription: 'Self-healing QA platform that analyzes codebases, generates Playwright suites, investigates failures, and repairs broken locators.',
     fullDescription: 'An autonomous software testing system that parses application source code using AST/Tree-sitter, constructs Code Property Graphs, generates BDD automation scripts, executes Playwright test suites in isolated environments, and uses GraphRAG to self-heal selector failures automatically when UIs change.',
     category: 'Autonomous AI & Agents',
     technologies: [
@@ -177,7 +177,7 @@ export const FEATURED_PROJECTS: Project[] = [
     title: 'VideoAtlas AI (VideoLearn)',
     subtitle: 'Multimodal Video Intelligence & RAG Platform',
     tagline: 'Transforming technical YouTube lectures into structured, searchable knowledge, grounded RAG citations, and publication-grade e-books.',
-    shortDescription: 'A multimodal video intelligence and RAG platform that ingests technical YouTube videos, indexes timestamped transcripts in pgvector, and powers an interactive grounded AI assistant and Video-to-Book publishing engine.',
+    shortDescription: 'Multimodal RAG platform that ingests technical videos, indexes timestamps in pgvector, and publishes grounded e-books.',
     fullDescription: 'VideoAtlas AI (VideoLearn) is an enterprise-grade multimodal video knowledge platform. It processes technical YouTube lectures through an 11-stage ingestion pipeline with Whisper ASR, generates 1536d vector embeddings in PostgreSQL with pgvector (HNSW indexed), delivers an interactive grounded RAG chatbot with timestamp citations, and generates publication-grade downloadable e-books with multilingual support (Tamil, Hindi, English) using ReportLab.',
     category: 'Multimodal AI & Video Intelligence',
     technologies: [

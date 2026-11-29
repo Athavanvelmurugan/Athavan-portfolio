@@ -40,7 +40,7 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
             Featured Projects & Systems
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            Production AI systems built end-to-end — spanning multimodal video intelligence, clinical RAG pipelines, and autonomous agent test runners.
+            Production AI systems built end-to-end. Spanning multimodal video intelligence, clinical RAG pipelines, and autonomous agent test runners.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ export const FeaturedSystems: React.FC<FeaturedSystemsProps> = ({ onSelectProjec
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide shrink-0 transition-all cursor-pointer ${
+              className={`min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide shrink-0 transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-blue-600 text-white shadow-sm border border-blue-500 font-bold'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'

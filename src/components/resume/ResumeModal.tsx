@@ -16,27 +16,25 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   const [copied, setCopied] = useState(false);
 
   const fullResumeText = `
-ATHAVAN V
-AI Engineer
-Chennai, Tamil Nadu | +91 7550326062 | athavanvelmurugan@gmail.com
-LinkedIn: linkedin.com/in/athavan-v | GitHub: github.com/Athavanvelmurugan
+${PERSONAL_DATA.name.toUpperCase()}
+${PERSONAL_DATA.title}
+${PERSONAL_DATA.location} | ${PERSONAL_DATA.phone} | ${PERSONAL_DATA.email}
+LinkedIn: ${PERSONAL_DATA.linkedin} | GitHub: ${PERSONAL_DATA.github}
 
 CAREER OBJECTIVE
 ${PERSONAL_DATA.careerObjective}
 
 WORK EXPERIENCE
 
-AI Engineer — Annular Technologies (Jan 2026 – Present)
-Location: Chennai, Tamil Nadu
-${WORK_EXPERIENCE[0].detailedBullets.map(bullet => `• ${bullet}`).join('\n')}
-
-Java Backend Developer Intern — Annular Technologies (Nov 2025 – Dec 2025)
-Location: Chennai, Tamil Nadu
-${WORK_EXPERIENCE[1].detailedBullets.map(bullet => `• ${bullet}`).join('\n')}
+${WORK_EXPERIENCE.map(
+  (exp) => `${exp.title} — ${exp.company} (${exp.period})
+Location: ${exp.location}
+${exp.detailedBullets.map((bullet) => `• ${bullet}`).join('\n')}`
+).join('\n\n')}
 
 EDUCATION
-Bachelor of Engineering – Information Technology (Jul 2021 – May 2025)
-Bharath Institute of Higher Education and Research, Tambaram, Tamil Nadu | CGPA: 8.15 / 10
+${PERSONAL_DATA.education.degree} (${PERSONAL_DATA.education.period})
+${PERSONAL_DATA.education.institution}, ${PERSONAL_DATA.education.location} | CGPA: ${PERSONAL_DATA.education.cgpa}
 
 TECHNICAL SKILLS
 • AI / LLM: OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG, LLM-powered chatbots, OCR document extraction, prompt engineering
@@ -44,9 +42,7 @@ TECHNICAL SKILLS
 • Databases & Tools: PostgreSQL, pgvector (HNSW), MySQL, Spring Data JPA, Hibernate, Redis, Celery, Docker, Playwright, Git & GitHub
 
 ACHIEVEMENTS & CERTIFICATIONS
-• Solved 300+ DSA problems on LeetCode/HackerRank/GeeksforGeeks
-• Java Programming & Spring Boot / Microservices Certified (Udemy)
-• SQL Advanced Certified (HackerRank)
+${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
   `.trim();
 
   const handleCopy = () => {
@@ -58,11 +54,13 @@ ACHIEVEMENTS & CERTIFICATIONS
   const handleDownload = () => {
     const element = document.createElement('a');
     const file = new Blob([fullResumeText], { type: 'text/plain' });
-    element.href = URL.createObjectURL(file);
+    const objectUrl = URL.createObjectURL(file);
+    element.href = objectUrl;
     element.download = 'Athavan_V_AI_Engineer_Resume.txt';
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   };
 
   const handlePrint = () => {
@@ -78,14 +76,14 @@ ACHIEVEMENTS & CERTIFICATIONS
             <Badge variant="green" dot>Verified Engineering Resume</Badge>
             <span className="hidden sm:inline">• PDF / Print Ready</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleCopy} iconLeft={copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" size="sm" className="min-h-[44px]" onClick={handleCopy} iconLeft={copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}>
               {copied ? 'Copied' : 'Copy Text'}
             </Button>
-            <Button variant="outline" size="sm" onClick={handleDownload} iconLeft={<Download className="w-3.5 h-3.5" />}>
+            <Button variant="outline" size="sm" className="min-h-[44px]" onClick={handleDownload} iconLeft={<Download className="w-3.5 h-3.5" />}>
               Download TXT
             </Button>
-            <Button variant="primary" size="sm" onClick={handlePrint} iconLeft={<Printer className="w-3.5 h-3.5" />}>
+            <Button variant="primary" size="sm" className="min-h-[44px]" onClick={handlePrint} iconLeft={<Printer className="w-3.5 h-3.5" />}>
               Print Resume
             </Button>
           </div>

@@ -29,11 +29,11 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       'Autonomous AI Test Automation & Self-Healing QA Platform',
     ],
     detailedBullets: [
-      'Architect, develop, and ship production full-stack AI services — pairing FastAPI backends and React frontends with foundation model pipelines.',
-      'Design PostgreSQL database schemas, indexing strategies (pgvector HNSW), and tenant data isolation policies across healthcare and knowledge applications.',
-      'Build end-to-end multimodal ingestion pipelines, integrating Whisper ASR speech transcription and asynchronous background queues via Celery and Redis.',
-      'Implement grounded RAG architectures and vector caching layers with Azure OpenAI and AWS Bedrock to achieve low token overhead and high citation precision.',
-      'Establish automated testing and QA infrastructure using Playwright and static code analysis (AST/Tree-sitter) for continuous verification.',
+      'Architect and ship production full-stack AI services. Pair FastAPI backends and React frontends with foundation model pipelines.',
+      'Design PostgreSQL schemas, pgvector HNSW indexes, and strict tenant isolation across healthcare and knowledge apps.',
+      'Build multimodal ingestion pipelines using Whisper ASR transcription and async Celery + Redis task queues.',
+      'Implement grounded RAG with semantic vector caching on Azure OpenAI and AWS Bedrock for low latency and accurate citations.',
+      'Establish automated QA infrastructure using Playwright and Tree-sitter AST static analysis for continuous verification.',
     ],
     technologies: [
       'Python',

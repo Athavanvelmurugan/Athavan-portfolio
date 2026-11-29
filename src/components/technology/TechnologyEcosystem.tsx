@@ -37,7 +37,7 @@ export const TechnologyEcosystem: React.FC = () => {
             Skills & Technology Ecosystem
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            Applied technical capabilities across production AI models, distributed backends, isolated database schemas, and automated testing infrastructure.
+            Applied engineering across production AI models, distributed backends, isolated schemas, and automated testing.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export const TechnologyEcosystem: React.FC = () => {
               </div>
 
               {/* Sub-label count */}
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
                 <span>{group.skills.length} Technologies</span>
                 <span className="text-blue-600 font-semibold">Production Applied</span>
               </div>

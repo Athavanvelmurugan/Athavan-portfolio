@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import type { Project } from '../../types';
 import { Modal } from '../ui/Modal';
 import { Badge } from '../ui/Badge';
@@ -16,14 +16,11 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  // Retain cached project so AnimatePresence can gracefully run the exit transition on close
+  // Retain the last selected project so AnimatePresence can run its exit animation after incomingProject clears
   const [cachedProject, setCachedProject] = useState<Project | null>(incomingProject);
-
-  useEffect(() => {
-    if (incomingProject) {
-      setCachedProject(incomingProject);
-    }
-  }, [incomingProject]);
+  if (incomingProject && incomingProject.id !== cachedProject?.id) {
+    setCachedProject(incomingProject);
+  }
 
   const project = incomingProject || cachedProject;
   if (!project) return null;

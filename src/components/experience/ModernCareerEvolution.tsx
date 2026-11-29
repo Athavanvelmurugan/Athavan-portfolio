@@ -24,7 +24,7 @@ export const ModernCareerEvolution: React.FC = () => {
             Engineering Journey & Roles
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            From enterprise Java Spring Boot backend microservices to high-throughput Python FastAPI services and autonomous RAG AI platforms.
+            Progression from Java Spring Boot microservices to Python FastAPI services and autonomous RAG platforms.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export const ModernCareerEvolution: React.FC = () => {
                       {isExpanded ? 'Hide Details' : 'Expand Details'}
                     </span>
                     <button
-                      className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
                       aria-label="Toggle details"
                     >
                       {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}

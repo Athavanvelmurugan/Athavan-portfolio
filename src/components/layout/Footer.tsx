@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               href={PERSONAL_DATA.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all text-xs font-medium"
+              className="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all text-xs font-medium"
             >
               <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
               <span>WhatsApp</span>
@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               href={PERSONAL_DATA.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all text-xs font-medium"
+              className="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all text-xs font-medium"
             >
               <LinkedinIcon className="w-4 h-4 text-blue-400" />
               <span>LinkedIn</span>
@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               href={PERSONAL_DATA.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all text-xs font-medium"
+              className="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all text-xs font-medium"
             >
               <GithubIcon className="w-4 h-4 text-slate-300" />
               <span>GitHub</span>
@@ -77,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             {onOpenResume && (
               <button
                 onClick={onOpenResume}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 text-xs font-semibold transition-all cursor-pointer"
+                className="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 text-xs font-semibold transition-all cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-blue-400" />
                 <span>Resume</span>
@@ -93,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
           
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-slate-800 cursor-pointer text-xs"
+            className="min-h-[44px] flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-slate-800 cursor-pointer text-xs"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5 text-blue-400" />

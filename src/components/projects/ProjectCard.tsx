@@ -73,7 +73,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           <Badge variant="blue" size="sm" dot>
             {project.category}
           </Badge>
-          <span className="text-[11px] font-mono text-slate-400 font-medium">
+          <span className="text-xs font-mono text-slate-500 font-medium">
             Production System
           </span>
         </div>
@@ -110,11 +110,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
         {/* Interactive Mini Architecture Visualization Preview */}
         <div className="mt-6 p-4 bg-slate-50/80 group-hover:bg-slate-50 border border-slate-200/70 rounded-2xl transition-colors">
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
             <span className="flex items-center gap-1.5 font-semibold text-slate-700">
               <Activity className="w-3.5 h-3.5 text-blue-600" /> Topology Flow
             </span>
-            <span className="text-[10px] text-blue-600 font-semibold group-hover:underline">
+            <span className="text-xs text-blue-600 font-semibold group-hover:underline">
               Interactive Diagram
             </span>
           </div>
@@ -122,7 +122,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-medium text-slate-700 no-scrollbar">
             {project.architectureFlow.nodes.slice(0, 4).map((node, idx) => (
               <React.Fragment key={node.id}>
-                <span className="px-2.5 py-1 bg-white border border-slate-200/90 rounded-lg shrink-0 text-[11px] font-mono group-hover:border-blue-200">
+                <span className="px-2.5 py-1 bg-white border border-slate-200/90 rounded-lg shrink-0 text-xs font-mono group-hover:border-blue-200">
                   {node.label}
                 </span>
                 {idx < Math.min(project.architectureFlow.nodes.length, 4) - 1 && (

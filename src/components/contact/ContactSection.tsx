@@ -11,6 +11,8 @@ export const ContactSection: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
+  const [mailtoDraftUrl, setMailtoDraftUrl] = useState<string>('');
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_DATA.email);
     setCopied(true);
@@ -19,12 +21,21 @@ export const ContactSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+    );
+    const mailtoUrl = `mailto:${PERSONAL_DATA.email}?subject=${subject}&body=${body}`;
+    setMailtoDraftUrl(mailtoUrl);
     setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      setIsModalOpen(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 2500);
+    window.location.href = mailtoUrl;
+  };
+
+  const handleResetModal = () => {
+    setIsModalOpen(false);
+    setFormSubmitted(false);
+    setMailtoDraftUrl('');
+    setFormData({ name: '', email: '', message: '' });
   };
 
   return (
@@ -47,7 +58,7 @@ export const ContactSection: React.FC = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-              Interested in AI engineering, backend systems, intelligent automation, and building production-ready software. Feel free to reach out for high-impact roles or engineering discussions.
+              Available for AI engineering, backend architecture, and production LLM roles. Reach out directly below for opportunities or technical discussions.
             </p>
 
             {/* Direct Social & Messaging Buttons */}
@@ -93,10 +104,11 @@ export const ContactSection: React.FC = () => {
                 <span className="text-slate-200">{PERSONAL_DATA.email}</span>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 text-slate-400 hover:text-white transition-colors cursor-pointer rounded-lg"
                   title="Copy Email"
+                  aria-label="Copy Email"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
 
@@ -114,20 +126,36 @@ export const ContactSection: React.FC = () => {
       {/* Direct Email Modal */}
       <Modal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleResetModal}
         title="Send Direct Message to Athavan V"
         subtitle="AI Engineer • Chennai, India"
         maxWidth="md"
       >
         {formSubmitted ? (
-          <div className="py-8 text-center space-y-3">
+          <div className="py-6 text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">Message Delivered!</h3>
-            <p className="text-xs text-slate-600">
-              Thank you for reaching out. Athavan will get back to you shortly at {formData.email || 'your email'}.
+            <h3 className="text-lg font-bold text-slate-900">Email Draft Opened</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Your mail app should open a pre-filled message to <span className="font-mono text-slate-800">{PERSONAL_DATA.email}</span>. If nothing opened, use the button below or copy the address.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              {mailtoDraftUrl && (
+                <a
+                  href={mailtoDraftUrl}
+                  className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
+                >
+                  Open Mail App
+                </a>
+              )}
+              <Button variant="outline" size="md" onClick={handleCopyEmail}>
+                {copied ? 'Copied Email' : 'Copy Email Address'}
+              </Button>
+              <Button variant="secondary" size="md" onClick={handleResetModal}>
+                Done
+              </Button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
