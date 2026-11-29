@@ -10,6 +10,7 @@ import { ModernCareerEvolution } from './components/experience/ModernCareerEvolu
 import { ContactSection } from './components/contact/ContactSection';
 import { Footer } from './components/layout/Footer';
 import { ResumeModal } from './components/resume/ResumeModal';
+import { PortfolioChatbot } from './components/chat/PortfolioChatbot';
 
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -56,6 +57,8 @@ export function App() {
         isOpen={isProjectModalOpen}
         onClose={handleCloseProjectModal}
       />
+
+      <PortfolioChatbot />
     </div>
   );
 }
