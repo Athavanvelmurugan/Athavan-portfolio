@@ -27,9 +27,10 @@ export const PERSONAL_DATA = {
   },
 
   certifications: [
+    'Solved 300+ DSA problems on LeetCode, HackerRank & GeeksforGeeks',
     'Java Programming & Spring Boot / Microservices (Udemy)',
     'SQL Advanced Certification (HackerRank)',
-    'Active GitHub Contributor & Open Source Builder',
+    'Active GitHub Contributor',
   ],
 
   rotatingKeywords: [

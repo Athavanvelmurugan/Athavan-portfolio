@@ -36,7 +36,7 @@ export const TECH_STACK_GROUPS: TechCategoryGroup[] = [
       'Spring Boot',
       'Spring Security & JWT',
       'RESTful APIs',
-      'Pydantic',
+      'Spring MVC',
       'React',
       'Next.js',
       'ReportLab',

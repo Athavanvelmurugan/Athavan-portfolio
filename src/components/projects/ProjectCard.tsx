@@ -40,8 +40,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
     y.set(0);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(project);
+    }
+  };
+
   return (
     <motion.div
+      role="button"
+      tabIndex={0}
+      aria-label={`View case study and demo for ${project.title}`}
       style={{
         rotateX,
         rotateY,
@@ -53,10 +63,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
       whileHover={{ y: -6 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => onSelect(project)}
+      onKeyDown={handleKeyDown}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="relative group bg-white border border-slate-200/90 hover:border-blue-400/80 rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden"
+      className="relative group bg-white border border-slate-200/90 hover:border-blue-400/80 rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
     >
       {/* Amicro Dynamic Spotlight Overlay tracking cursor */}
       <div
@@ -69,7 +80,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
       <div className="relative z-10">
         {/* Header Category & Badge */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 lg:min-h-[52px] lg:content-start">
           <Badge variant="blue" size="sm" dot>
             {project.category}
           </Badge>

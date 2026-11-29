@@ -17,6 +17,12 @@ export const AiReasoningTrace: React.FC<{
 }> = ({ steps, totalTime, defaultOpen = false }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
+  useEffect(() => {
+    if (defaultOpen) {
+      setIsOpen(true);
+    }
+  }, [defaultOpen]);
+
   return (
     <div className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden font-sans my-2.5">
       <button

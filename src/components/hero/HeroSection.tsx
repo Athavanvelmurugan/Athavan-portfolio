@@ -51,11 +51,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
 
             {/* Step 5: Buttons */}
             <div className="flex flex-wrap items-center gap-4 mt-8">
-              <a href="#projects">
-                <LiquidGlassButton size="lg">
-                  Explore My Work
-                </LiquidGlassButton>
-              </a>
+              <LiquidGlassButton href="#projects" size="lg">
+                Explore My Work
+              </LiquidGlassButton>
               <Button
                 variant="outline"
                 size="lg"

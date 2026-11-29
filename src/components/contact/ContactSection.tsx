@@ -77,28 +77,39 @@ export const ContactSection: React.FC = () => {
 
             {/* Direct Social & Messaging Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
-              <a href={PERSONAL_DATA.whatsapp} target="_blank" rel="noreferrer">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500/20 shadow-md hover:shadow-emerald-500/20"
-                  iconLeft={<WhatsAppIcon className="w-5 h-5 text-white" />}
-                >
-                  WhatsApp Me Direct
-                </Button>
-              </a>
+              <Button
+                href={PERSONAL_DATA.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                variant="primary"
+                size="lg"
+                className="bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500/20 shadow-md hover:shadow-emerald-500/20"
+                iconLeft={<WhatsAppIcon className="w-5 h-5 text-white" />}
+              >
+                WhatsApp Me Direct
+              </Button>
 
-              <a href={PERSONAL_DATA.linkedin} target="_blank" rel="noreferrer">
-                <Button variant="primary" size="lg" iconLeft={<LinkedinIcon className="w-4 h-4" />}>
-                  LinkedIn Profile
-                </Button>
-              </a>
+              <Button
+                href={PERSONAL_DATA.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                variant="primary"
+                size="lg"
+                iconLeft={<LinkedinIcon className="w-4 h-4" />}
+              >
+                LinkedIn Profile
+              </Button>
 
-              <a href={PERSONAL_DATA.github} target="_blank" rel="noreferrer">
-                <Button variant="secondary" size="lg" iconLeft={<GithubIcon className="w-4 h-4" />}>
-                  GitHub Profile
-                </Button>
-              </a>
+              <Button
+                href={PERSONAL_DATA.github}
+                target="_blank"
+                rel="noreferrer"
+                variant="secondary"
+                size="lg"
+                iconLeft={<GithubIcon className="w-4 h-4" />}
+              >
+                GitHub Profile
+              </Button>
 
               <Button
                 variant="outline"
@@ -153,7 +164,7 @@ export const ContactSection: React.FC = () => {
             </div>
             <h3 className="text-lg font-bold text-slate-900">Email Draft Opened</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Your mail app should open a pre-filled message to <span className="font-mono text-slate-800 break-all">{PERSONAL_DATA.email}</span>. If nothing opened, use the button below or copy the address.
+              Your mail app should open a pre-filled message to <span className="font-mono text-slate-800 break-words sm:break-normal">{PERSONAL_DATA.email}</span>. If nothing opened, use the button below or copy the address.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               {mailtoDraftUrl && (
@@ -180,8 +191,9 @@ export const ContactSection: React.FC = () => {
               </p>
             )}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+              <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
               <input
+                id="contact-name"
                 type="text"
                 required
                 value={formData.name}
@@ -192,8 +204,9 @@ export const ContactSection: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Your Email</label>
+              <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 mb-1">Your Email</label>
               <input
+                id="contact-email"
                 type="email"
                 required
                 value={formData.email}
@@ -204,8 +217,9 @@ export const ContactSection: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Project or Role Message</label>
+              <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 mb-1">Project or Role Message</label>
               <textarea
+                id="contact-message"
                 required
                 rows={4}
                 value={formData.message}

@@ -68,12 +68,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
-  const handleLogoOrHomeClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleLogoOrHomeClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string, closeDrawer = false) => {
+    e.preventDefault();
     setActiveSection(id);
-    if (id === 'hero') {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      window.history.replaceState(null, '', '#hero');
+    if (closeDrawer) {
+      setMobileMenuOpen(false);
+    }
+    window.history.replaceState(null, '', `#${id}`);
+
+    const scrollTarget = () => {
+      if (id === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    if (closeDrawer) {
+      // Wait one tick after closing mobile drawer so Framer Motion collapse does not cancel smooth scroll
+      window.setTimeout(scrollTarget, 40);
+    } else {
+      scrollTarget();
     }
   };
 
@@ -81,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 border-b border-slate-200/80 shadow-xs py-3.5'
+          ? 'bg-white border-b border-slate-200/80 shadow-xs py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
@@ -184,11 +199,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={(e) => {
-                    handleLogoOrHomeClick(e, link.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  onClick={(e) => handleLogoOrHomeClick(e, link.id, true)}
+                  className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     activeSection === link.id
                       ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200/60'
                       : 'text-slate-700 hover:bg-slate-50'
@@ -201,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <Button
                   variant="primary"
                   size="md"
-                  className="w-full justify-center"
+                  className="w-full min-h-[44px] justify-center"
                   iconLeft={<FileText className="w-4 h-4" />}
                   onClick={() => {
                     setMobileMenuOpen(false);

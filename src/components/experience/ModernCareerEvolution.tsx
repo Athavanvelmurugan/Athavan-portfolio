@@ -86,14 +86,14 @@ export const ModernCareerEvolution: React.FC = () => {
                 </button>
 
                 {/* Expandable Role Details */}
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {isExpanded && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="border-t border-slate-100 px-6 sm:px-8 pb-8 pt-6 bg-slate-50/50 space-y-6"
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden border-t border-slate-100 px-6 sm:px-8 pb-8 pt-6 bg-slate-50/50 space-y-6"
                     >
                       {/* Focus Areas */}
                       <div>

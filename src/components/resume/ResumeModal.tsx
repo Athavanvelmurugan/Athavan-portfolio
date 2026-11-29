@@ -67,7 +67,7 @@ ${PERSONAL_DATA.education.institution}, ${PERSONAL_DATA.education.location} | CG
 
 TECHNICAL SKILLS
 • AI / LLM: OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG, LLM-powered chatbots, OCR document extraction, prompt engineering
-• Backend: FastAPI, Spring Boot, Spring MVC, RESTful APIs, Microservices, Python, Java 8, Pydantic, SQLAlchemy | Frontend: React, Next.js
+• Backend: FastAPI, Spring Boot, Spring MVC, RESTful APIs, Microservices, Python, Java 8, SQLAlchemy | Frontend: React, Next.js
 • Databases & Tools: PostgreSQL, pgvector (HNSW), MySQL, Spring Data JPA, Hibernate, Redis, Celery, Docker, Playwright, Git & GitHub
 
 ACHIEVEMENTS & CERTIFICATIONS
@@ -112,14 +112,14 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
         </div>
 
         {/* Printable Resume Document Container */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-xs space-y-8 text-slate-900 font-sans print:shadow-none print:border-none print:p-0 print:space-y-5">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-xs space-y-8 text-slate-900 font-sans print:shadow-none print:border-none print:p-0 print:space-y-2.5 print:text-[10.5px] print:leading-tight">
           
           {/* Header */}
-          <div className="border-b border-slate-200 pb-6">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{PERSONAL_DATA.name}</h1>
-            <p className="text-base sm:text-lg font-semibold text-blue-600 mt-1">{PERSONAL_DATA.title}</p>
+          <div className="border-b border-slate-200 pb-6 print:pb-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 print:text-xl">{PERSONAL_DATA.name}</h1>
+            <p className="text-base sm:text-lg font-semibold text-blue-600 mt-1 print:text-xs print:mt-0.5">{PERSONAL_DATA.title}</p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-4 text-xs text-slate-600 font-medium">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-4 text-xs text-slate-600 font-medium print:mt-1.5 print:gap-1 print:text-[10px]">
               <span className="flex items-center gap-1.5 min-w-0">
                 <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span className="break-words">{PERSONAL_DATA.location}</span>
@@ -149,25 +149,25 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
 
           {/* Objective */}
           <div>
-            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-2">Career Objective</h2>
-            <p className="text-sm text-slate-700 leading-relaxed font-medium">
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-2 print:mb-1 print:text-[10px]">Career Objective</h2>
+            <p className="text-sm text-slate-700 leading-relaxed font-medium print:text-[10.5px] print:leading-snug">
               {PERSONAL_DATA.careerObjective}
             </p>
           </div>
 
           {/* Experience */}
           <div>
-            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-4">Work Experience</h2>
-            <div className="space-y-6">
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-4 print:mb-1.5 print:text-[10px]">Work Experience</h2>
+            <div className="space-y-6 print:space-y-2">
               {WORK_EXPERIENCE.map((exp) => (
-                <div key={exp.id} className="border-l-2 border-slate-200 pl-4 space-y-2">
+                <div key={exp.id} className="border-l-2 border-slate-200 pl-4 space-y-2 print:space-y-1 print:pl-2.5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-base font-bold text-slate-900">{exp.title} <span className="text-slate-500 font-normal">@ {exp.company}</span></h3>
-                    <span className="text-xs font-medium text-slate-500">{exp.period}</span>
+                    <h3 className="text-base font-bold text-slate-900 print:text-xs">{exp.title} <span className="text-slate-500 font-normal">@ {exp.company}</span></h3>
+                    <span className="text-xs font-medium text-slate-500 print:text-[10px]">{exp.period}</span>
                   </div>
-                  <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside">
+                  <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside print:space-y-0.5 print:text-[10px]">
                     {exp.detailedBullets.map((bullet, idx) => (
-                      <li key={idx} className="leading-relaxed">{bullet}</li>
+                      <li key={idx} className="leading-relaxed print:leading-tight">{bullet}</li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-1.5 pt-1 print:hidden">
@@ -182,16 +182,16 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
 
           {/* Key Projects (synced with Athavan_V_Resume.html) */}
           <div>
-            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-4">Shipped AI Systems</h2>
-            <div className="space-y-4">
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-4 print:mb-1.5 print:text-[10px]">Shipped AI Systems</h2>
+            <div className="space-y-4 print:space-y-1.5">
               {RESUME_KEY_PROJECTS.map((proj) => (
-                <div key={proj.title} className="border-l-2 border-blue-200 pl-4 space-y-1">
+                <div key={proj.title} className="border-l-2 border-blue-200 pl-4 space-y-1 print:pl-2.5 print:space-y-0.5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-sm font-bold text-slate-900">{proj.title}</h3>
-                    <span className="text-xs font-medium text-slate-500">{proj.period}</span>
+                    <h3 className="text-sm font-bold text-slate-900 print:text-[11px]">{proj.title}</h3>
+                    <span className="text-xs font-medium text-slate-500 print:text-[10px]">{proj.period}</span>
                   </div>
-                  <p className="text-xs font-mono text-slate-500">{proj.tech}</p>
-                  <p className="text-xs text-slate-700 leading-relaxed">{proj.summary}</p>
+                  <p className="text-xs font-mono text-slate-500 print:text-[9.5px]">{proj.tech}</p>
+                  <p className="text-xs text-slate-700 leading-relaxed print:text-[10px] print:leading-tight">{proj.summary}</p>
                 </div>
               ))}
             </div>
@@ -199,10 +199,10 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
 
           {/* Education */}
           <div>
-            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3">Education</h2>
-            <div className="flex flex-wrap items-start justify-between gap-2 text-xs">
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3 print:mb-1 print:text-[10px]">Education</h2>
+            <div className="flex flex-wrap items-start justify-between gap-2 text-xs print:text-[10px]">
               <div className="min-w-0">
-                <h3 className="font-bold text-slate-900 text-sm">{PERSONAL_DATA.education.degree}</h3>
+                <h3 className="font-bold text-slate-900 text-sm print:text-[11px]">{PERSONAL_DATA.education.degree}</h3>
                 <p className="text-slate-600 font-medium">{PERSONAL_DATA.education.institution}, {PERSONAL_DATA.education.location}</p>
               </div>
               <div className="sm:text-right">
@@ -214,31 +214,31 @@ ${PERSONAL_DATA.certifications.map((cert) => `• ${cert}`).join('\n')}
 
           {/* Key Skills */}
           <div>
-            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3">Technical Skills Matrix</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3 print:mb-1 print:text-[10px]">Technical Skills Matrix</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs print:grid-cols-2 print:gap-1.5 print:text-[10px]">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 print:p-1.5">
                 <span className="font-bold text-slate-900">AI & LLM Systems</span>
-                <p className="text-slate-600 mt-1">OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG Systems, Hybrid OCR (PaddleOCR, Azure AI), Azure OpenAI, AWS Bedrock, GraphRAG, MCP</p>
+                <p className="text-slate-600 mt-1 print:mt-0.5">OpenAI, Gemini & Claude APIs, LangChain, Whisper ASR, RAG Systems, Hybrid OCR (PaddleOCR, Azure AI), Azure OpenAI, AWS Bedrock, GraphRAG, MCP</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 print:p-1.5">
                 <span className="font-bold text-slate-900">Backend & Core Languages</span>
-                <p className="text-slate-600 mt-1">FastAPI, Python, Java 8, Spring Boot, Spring MVC, RESTful Microservices, Next.js, React, ReportLab, Pydantic, SQLAlchemy</p>
+                <p className="text-slate-600 mt-1 print:mt-0.5">FastAPI, Python, Java 8, Spring Boot, Spring MVC, RESTful Microservices, Next.js, React, ReportLab, SQLAlchemy</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 print:p-1.5">
                 <span className="font-bold text-slate-900">Databases & Caching</span>
-                <p className="text-slate-600 mt-1">PostgreSQL, pgvector (HNSW Indexing), MySQL, Spring Data JPA, Hibernate ORM, Redis, Schema Isolation, JSONB</p>
+                <p className="text-slate-600 mt-1 print:mt-0.5">PostgreSQL, pgvector (HNSW Indexing), MySQL, Spring Data JPA, Hibernate ORM, Redis, Schema Isolation</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 print:p-1.5">
                 <span className="font-bold text-slate-900">Automation & Tooling</span>
-                <p className="text-slate-600 mt-1">Playwright, Postman, Swagger, Celery Task Queues, Docker, Git & GitHub, Maven, WebSockets</p>
+                <p className="text-slate-600 mt-1 print:mt-0.5">Playwright, Postman, Swagger, Celery Task Queues, Docker, Git & GitHub, Maven, WebSockets</p>
               </div>
             </div>
           </div>
 
           {/* Certifications & Achievements */}
           <div>
-            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3">Certifications & Achievements</h2>
-            <ul className="space-y-1 text-xs text-slate-700 list-disc list-inside">
+            <h2 className="text-xs font-bold tracking-wider text-slate-500 uppercase mb-3 print:mb-1 print:text-[10px]">Certifications & Achievements</h2>
+            <ul className="space-y-1 text-xs text-slate-700 list-disc list-inside print:space-y-0.5 print:text-[10px]">
               {PERSONAL_DATA.certifications.map((cert, idx) => (
                 <li key={idx} className="font-medium">{cert}</li>
               ))}
