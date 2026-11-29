@@ -17,12 +17,6 @@ export const AiReasoningTrace: React.FC<{
 }> = ({ steps, totalTime, defaultOpen = false }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
-  useEffect(() => {
-    if (defaultOpen) {
-      setIsOpen(true);
-    }
-  }, [defaultOpen]);
-
   return (
     <div className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden font-sans my-2.5">
       <button
@@ -213,6 +207,7 @@ export const TestAutomationSimulator: React.FC = () => {
 
       {/* AI Reasoning Trace for Self-Healing Loop */}
       <AiReasoningTrace
+        key={step >= 4 ? 'trace-open' : 'trace-closed'}
         defaultOpen={step >= 4}
         totalTime="425ms"
         steps={[
