@@ -1,166 +1,96 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { TECHNOLOGIES, TECH_CATEGORIES } from '../../data/technologies';
-import type { TechItem } from '../../types';
-import { Modal } from '../ui/Modal';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { TECH_STACK_GROUPS } from '../../data/technologies';
 import { Badge } from '../ui/Badge';
-import { Cpu, Brain, Database, Server, Play, Sparkles, Terminal, ArrowRight, Code, Layers, Lock, Globe, Search, Network, Sliders, Activity, FileText, Zap, Box, RefreshCw } from 'lucide-react';
+import { Brain, Server, Database, Terminal } from 'lucide-react';
 
 export const TechnologyEcosystem: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [activeTech, setActiveTech] = useState<TechItem | null>(null);
-
-  const categories = ['All', ...TECH_CATEGORIES];
-
-  const filteredTechs = selectedCategory === 'All'
-    ? TECHNOLOGIES
-    : TECHNOLOGIES.filter((t) => t.category === selectedCategory);
-
   const getIcon = (iconName: string) => {
     switch (iconName) {
-      case 'Sparkles': return <Sparkles className="w-5 h-5 text-blue-600" />;
-      case 'Cpu': return <Cpu className="w-5 h-5 text-blue-600" />;
-      case 'Brain': return <Brain className="w-5 h-5 text-blue-600" />;
-      case 'Zap': return <Zap className="w-5 h-5 text-blue-600" />;
-      case 'Code': return <Code className="w-5 h-5 text-blue-600" />;
-      case 'Search': return <Search className="w-5 h-5 text-blue-600" />;
-      case 'Network': return <Network className="w-5 h-5 text-blue-600" />;
-      case 'Sliders': return <Sliders className="w-5 h-5 text-blue-600" />;
-      case 'Activity': return <Activity className="w-5 h-5 text-blue-600" />;
-      case 'FileText': return <FileText className="w-5 h-5 text-blue-600" />;
-      case 'Terminal': return <Terminal className="w-5 h-5 text-blue-600" />;
-      case 'Lock': return <Lock className="w-5 h-5 text-blue-600" />;
-      case 'Globe': return <Globe className="w-5 h-5 text-blue-600" />;
-      case 'Database': return <Database className="w-5 h-5 text-blue-600" />;
-      case 'Layers': return <Layers className="w-5 h-5 text-blue-600" />;
-      case 'Play': return <Play className="w-5 h-5 text-blue-600" />;
-      case 'RefreshCw': return <RefreshCw className="w-5 h-5 text-blue-600" />;
-      case 'Box': return <Box className="w-5 h-5 text-blue-600" />;
-      default: return <Server className="w-5 h-5 text-blue-600" />;
+      case 'Brain':
+        return <Brain className="w-5 h-5 text-blue-600" />;
+      case 'Server':
+        return <Server className="w-5 h-5 text-blue-600" />;
+      case 'Database':
+        return <Database className="w-5 h-5 text-blue-600" />;
+      case 'Terminal':
+      default:
+        return <Terminal className="w-5 h-5 text-blue-600" />;
     }
   };
 
   return (
-    <section className="py-24 bg-slate-50/60 border-t border-slate-200/80">
+    <section id="skills" className="py-12 sm:py-16 lg:py-24 bg-slate-50/60 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start max-w-3xl mb-12">
-          <span className="text-xs font-bold tracking-wider text-blue-600 uppercase mb-2">
-            Technical Capabilities
-          </span>
+        <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-12">
+          <div className="flex items-center gap-2 mb-2">
+            <Badge variant="blue" size="sm">
+              TECHNICAL STACK
+            </Badge>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">
+              4 Core Domains
+            </span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Technology Ecosystem
+            Skills & Technology Ecosystem
           </h2>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            Production-proven tools and architectural frameworks. Select any technology node to examine its specific engineering purpose and implementation context across systems.
+            Applied engineering across production AI models, distributed backends, isolated schemas, and automated testing.
           </p>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                selectedCategory === cat
-                  ? 'bg-blue-600 text-white shadow-sm border border-blue-500'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
-              }`}
+        {/* 4 Clean Category Rows / Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {TECH_STACK_GROUPS.map((group, index) => (
+            <motion.div
+              key={group.id}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xs hover:shadow-lg hover:shadow-blue-500/5 hover:border-blue-200 transition-all duration-300 flex flex-col justify-between"
             >
-              {cat}
-            </button>
+              <div>
+                {/* Header with Icon & Domain Name */}
+                <div className="flex items-center gap-3.5 mb-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                    {getIcon(group.iconName)}
+                  </div>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                      {group.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 leading-tight">
+                      {group.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Technology Chips */}
+                <div className="flex flex-wrap gap-2 pt-4">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200/80 hover:border-blue-200/80 rounded-xl text-xs font-mono font-medium transition-colors cursor-default"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sub-label count */}
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+                <span>{group.skills.length} Technologies</span>
+                <span className="text-blue-600 font-semibold">Production Applied</span>
+              </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Interactive Technology Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <AnimatePresence mode="popLayout">
-            {filteredTechs.map((tech) => (
-              <motion.div
-                key={tech.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                whileHover={{ y: -3 }}
-                onClick={() => setActiveTech(tech)}
-                className="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-5 shadow-xs hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="p-2 bg-blue-50 rounded-xl group-hover:bg-blue-100/80 transition-colors">
-                      {getIcon(tech.iconName)}
-                    </div>
-                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                      {tech.category}
-                    </span>
-                  </div>
-
-                  <h3 className="font-bold text-slate-900 text-base group-hover:text-blue-600 transition-colors">
-                    {tech.name}
-                  </h3>
-
-                  <p className="text-xs text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">
-                    {tech.usedFor}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">
-                  <span>Inspect Engineering Usage</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-
       </div>
-
-      {/* Tech Detail Modal */}
-      <Modal
-        isOpen={!!activeTech}
-        onClose={() => setActiveTech(null)}
-        title={activeTech?.name}
-        subtitle={`${activeTech?.category} • ${activeTech?.experienceLevel}`}
-        maxWidth="xl"
-      >
-        {activeTech && (
-          <div className="space-y-6">
-            <div>
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                Used For
-              </h4>
-              <p className="text-sm font-semibold text-slate-900 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
-                {activeTech.usedFor}
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                Engineering Purpose & Implementation
-              </h4>
-              <p className="text-sm text-slate-700 leading-relaxed bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-                {activeTech.engineeringPurpose}
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                Relevant Shipped Systems
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {activeTech.relevantProjects.map((p) => (
-                  <Badge key={p} variant="blue" size="md">
-                    {p}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </Modal>
     </section>
   );
 };

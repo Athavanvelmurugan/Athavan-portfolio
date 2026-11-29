@@ -7,8 +7,13 @@ export const ExpertiseMarquee: React.FC = () => {
   const items = [...PERSONAL_DATA.expertiseTicker, ...PERSONAL_DATA.expertiseTicker];
 
   return (
-    <section className="py-4 bg-slate-900 text-white overflow-hidden border-y border-slate-800">
-      <div className="flex w-full overflow-hidden select-none">
+    <section aria-label="Core engineering expertise" className="py-4 bg-slate-900 text-white overflow-hidden border-y border-slate-800">
+      <ul className="sr-only">
+        {PERSONAL_DATA.expertiseTicker.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <div aria-hidden="true" className="flex w-full overflow-hidden select-none">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
           transition={{

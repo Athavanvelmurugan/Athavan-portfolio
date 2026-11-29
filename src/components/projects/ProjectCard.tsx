@@ -1,8 +1,8 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import type { Project } from '../../types';
 import { Badge } from '../ui/Badge';
-import { ArrowRight, Activity } from 'lucide-react';
+import { ArrowRight, Activity, Sparkles } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
@@ -10,23 +10,83 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Amicro 3D Tilt Spring Configuration (stiffness: 200, damping: 20, mass: 0.5)
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const mouseXSpring = useSpring(x, { damping: 20, stiffness: 200, mass: 0.5 });
+  const mouseYSpring = useSpring(y, { damping: 20, stiffness: 200, mass: 0.5 });
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['4.5deg', '-4.5deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-4.5deg', '4.5deg']);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const currentX = e.clientX - rect.left;
+    const currentY = e.clientY - rect.top;
+    setMousePos({ x: currentX, y: currentY });
+
+    // Calculate percentage (-0.5 to 0.5) for 3D tilt
+    const xPct = currentX / rect.width - 0.5;
+    const yPct = currentY / rect.height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    x.set(0);
+    y.set(0);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(project);
+    }
+  };
+
   return (
     <motion.div
-      layoutId={`project-card-${project.id}`}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
+      role="button"
+      tabIndex={0}
+      aria-label={`View case study and demo for ${project.title}`}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: 'preserve-3d',
+        boxShadow: isHovered
+          ? 'inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 25px 35px -12px rgba(37, 99, 235, 0.12)'
+          : undefined,
+      }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => onSelect(project)}
-      className="group bg-white border border-slate-200/90 hover:border-blue-300 rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+      onKeyDown={handleKeyDown}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={handleMouseLeave}
+      className="relative group bg-white border border-slate-200/90 hover:border-blue-400/80 rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
     >
-      <div>
+      {/* Amicro Dynamic Spotlight Overlay tracking cursor */}
+      <div
+        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300 z-0"
+        style={{
+          background: `radial-gradient(420px circle at ${mousePos.x}px ${mousePos.y}px, rgba(37, 99, 235, 0.09), transparent 80%)`,
+          opacity: isHovered ? 1 : 0,
+        }}
+      />
+
+      <div className="relative z-10">
         {/* Header Category & Badge */}
-        <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="flex flex-col items-start gap-2 mb-4">
+          <span className="text-xs font-mono text-slate-500 font-medium whitespace-nowrap">
+            Production System
+          </span>
           <Badge variant="blue" size="sm" dot>
             {project.category}
           </Badge>
-          <span className="text-[11px] font-mono text-slate-400 font-medium">
-            Production System
-          </span>
         </div>
 
         {/* Project Title */}
@@ -39,12 +99,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           {project.shortDescription}
         </p>
 
-        {/* Technology Tags */}
+        {/* Technology Tags with Mídé-style Hover Delays */}
         <div className="flex flex-wrap gap-1.5 mt-5">
-          {project.technologies.slice(0, 6).map((tech) => (
+          {project.technologies.slice(0, 6).map((tech, idx) => (
             <span
               key={tech}
-              className="px-2.5 py-1 bg-slate-100/80 group-hover:bg-blue-50/70 border border-slate-200/60 group-hover:border-blue-200/60 rounded-lg text-xs font-mono text-slate-700 group-hover:text-blue-700 transition-colors"
+              style={{
+                transitionDelay: isHovered ? `${idx * 25}ms` : '0ms',
+              }}
+              className="px-2.5 py-1 bg-slate-100/80 group-hover:bg-blue-50/70 border border-slate-200/60 group-hover:border-blue-200/60 rounded-lg text-xs font-mono text-slate-700 group-hover:text-blue-700 transition-all duration-300"
             >
               {tech}
             </span>
@@ -58,19 +121,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
 
         {/* Interactive Mini Architecture Visualization Preview */}
         <div className="mt-6 p-4 bg-slate-50/80 group-hover:bg-slate-50 border border-slate-200/70 rounded-2xl transition-colors">
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
             <span className="flex items-center gap-1.5 font-semibold text-slate-700">
               <Activity className="w-3.5 h-3.5 text-blue-600" /> Topology Flow
             </span>
-            <span className="text-[10px] text-blue-600 font-semibold group-hover:underline">
+            <span className="text-xs text-blue-600 font-semibold group-hover:underline">
               Interactive Diagram
             </span>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-medium text-slate-700 no-scrollbar">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-700">
             {project.architectureFlow.nodes.slice(0, 4).map((node, idx) => (
               <React.Fragment key={node.id}>
-                <span className="px-2.5 py-1 bg-white border border-slate-200/90 rounded-lg shrink-0 text-[11px] font-mono group-hover:border-blue-200">
+                <span className="px-2.5 py-1 bg-white border border-slate-200/90 rounded-lg text-xs font-mono group-hover:border-blue-200">
                   {node.label}
                 </span>
                 {idx < Math.min(project.architectureFlow.nodes.length, 4) - 1 && (
@@ -82,12 +145,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
         </div>
       </div>
 
-      {/* Footer Explore Button */}
-      <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-blue-600 group-hover:text-blue-700">
-        <span>Explore Case Study & Architecture</span>
+      {/* Footer Explore Button with Spring Physics */}
+      <div className="relative z-10 mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-blue-600 group-hover:text-blue-700">
+        <span className="flex items-center gap-1.5 font-bold">
+          <Sparkles className="w-4 h-4 text-blue-500 shrink-0" /> View Architecture & Demo
+        </span>
         <motion.span
           className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white transition-colors"
-          whileHover={{ x: 3 }}
+          whileHover={{ x: 4 }}
+          transition={{ type: 'spring', stiffness: 600, damping: 25 }}
         >
           <ArrowRight className="w-4 h-4" />
         </motion.span>

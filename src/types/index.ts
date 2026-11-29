@@ -36,7 +36,7 @@ export interface Project {
   solutionDetails: string;
   keyDecisions: KeyDecision[];
   impactMetrics: { label: string; value: string }[];
-  liveSimType?: 'health' | 'test-auto' | 'erp';
+  liveSimType?: 'health' | 'test-auto' | 'videoatlas';
 }
 
 export interface ExperienceItem {
@@ -50,27 +50,6 @@ export interface ExperienceItem {
   projects: string[];
   detailedBullets: string[];
   technologies: string[];
-}
-
-export interface TechItem {
-  id: string;
-  name: string;
-  category: 'AI & LLM' | 'AI Architecture' | 'Backend' | 'Data' | 'Automation';
-  usedFor: string;
-  relevantProjects: string[];
-  engineeringPurpose: string;
-  experienceLevel: string;
-  iconName: string;
-}
-
-export interface BuildStep {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  visualNodes: string[];
-  visualFlow: { from: string; to: string }[];
-  keyActions: string[];
 }
 
 export interface MetricItem {

@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# Athavan V — AI Engineer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal engineering portfolio built with React 19, TypeScript, Vite 8, Tailwind CSS v4, and Framer Motion.
 
-Currently, two official plugins are available:
+## Local Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev       # Start dev server at http://localhost:5173
+npm run lint      # Run oxlint static analysis
+npm run build     # Type-check with tsc -b and build dist/
+npm run preview   # Preview production bundle locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Structure & Resume Sync
+
+- `src/data/personal.ts` — Profile bio, metrics, education, certifications, and contact channels.
+- `src/data/projects.ts` — Featured AI systems, architecture node flows, and impact metrics.
+- `src/data/experience.ts` — Career roles, deliverables, and shipped systems.
+- `src/data/technologies.ts` — Core technical stack grouped by engineering domain.
+- `public/Athavan_V_Resume.pdf` — Downloadable PDF resume linked directly from `ResumeModal`.
