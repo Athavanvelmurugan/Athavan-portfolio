@@ -94,8 +94,44 @@ export function PortfolioChatbot() {
   const [isStreaming, setIsStreaming] = useState(false);
   const [isWaking, setIsWaking] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [mobileViewport, setMobileViewport] = useState<{ height: number; offsetTop: number } | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const warmedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const updateViewport = () => {
+      if (window.innerWidth >= 640) {
+        setMobileViewport(null);
+        return;
+      }
+      const vv = window.visualViewport;
+      if (vv) {
+        setMobileViewport({ height: vv.height, offsetTop: vv.offsetTop });
+      } else {
+        setMobileViewport({ height: window.innerHeight, offsetTop: 0 });
+      }
+    };
+
+    updateViewport();
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', updateViewport);
+    vv?.addEventListener('scroll', updateViewport);
+    window.addEventListener('resize', updateViewport);
+
+    const prevOverflow = document.body.style.overflow;
+    if (window.innerWidth < 640) {
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      vv?.removeEventListener('resize', updateViewport);
+      vv?.removeEventListener('scroll', updateViewport);
+      window.removeEventListener('resize', updateViewport);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     try {
@@ -246,8 +282,13 @@ export function PortfolioChatbot() {
 
   return (
     <div
+      style={
+        isOpen && mobileViewport
+          ? { top: `${mobileViewport.offsetTop}px`, height: `${mobileViewport.height}px` }
+          : undefined
+      }
       className={`fixed z-50 print:hidden flex flex-col items-end ${
-        isOpen ? 'inset-0 sm:inset-auto sm:bottom-5 sm:right-5' : 'bottom-4 right-4 sm:bottom-5 sm:right-5'
+        isOpen ? 'left-0 right-0 top-0 sm:inset-auto sm:bottom-5 sm:right-5' : 'bottom-4 right-4 sm:bottom-5 sm:right-5'
       }`}
     >
       <AnimatePresence>
@@ -259,8 +300,8 @@ export function PortfolioChatbot() {
             transition={{ duration: 0.2 }}
             className={`bg-white sm:border border-slate-200 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-200 ${
               isExpanded
-                ? 'w-full h-[100dvh] sm:mb-3 sm:w-[min(760px,calc(100vw-2rem))] sm:h-[calc(100dvh-7rem)]'
-                : 'w-full h-[100dvh] sm:mb-3 sm:w-[385px] sm:max-w-[calc(100vw-2rem)] sm:h-[520px] sm:max-h-[calc(100dvh-7rem)]'
+                ? 'w-full h-full sm:mb-3 sm:w-[min(760px,calc(100vw-2rem))] sm:h-[calc(100dvh-7rem)]'
+                : 'w-full h-full sm:mb-3 sm:w-[385px] sm:max-w-[calc(100vw-2rem)] sm:h-[520px] sm:max-h-[calc(100dvh-7rem)]'
             }`}
           >
             {/* Header */}
@@ -306,7 +347,7 @@ export function PortfolioChatbot() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-3.5 space-y-3.5 bg-slate-50/80">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-3.5 space-y-3.5 bg-slate-50/80">
               {/* Default Welcome Message */}
               <div className="flex items-end gap-2 justify-start">
                 <img
@@ -388,6 +429,9 @@ export function PortfolioChatbot() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                onFocus={() => {
+                  window.setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }), 150);
+                }}
                 maxLength={500}
                 placeholder="Ask about Athavan..."
                 disabled={isStreaming}
